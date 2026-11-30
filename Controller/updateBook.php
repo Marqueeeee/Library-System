@@ -3,7 +3,8 @@
 require_once "../Config/connDB.php";
 $conn = $connDB->getConn();
 
-$bookID = $_POST["bookID"];
+$id = $_POST["bookID"];
+$callNo = $_POST["callNo"];
 $title = $_POST["title"];
 $author = $_POST["author"];
 $copyright = $_POST["copyright"];
@@ -12,11 +13,11 @@ $remarks = $_POST["remarks"];
 
 
 try {
-    $sql = "UPDATE tblbooks SET Title=?, Author=?, Copyright=?, Publisher=?, Remarks=? WHERE BookID=?";
+    $sql = "UPDATE tblbooks SET CallNo=?, Title=?, Author=?, Copyright=?, Publisher=?, Remarks=? WHERE AccessionNo=?";
     // Prepare the SQL query template
     $stmt = $conn->prepare($sql);
     // Execute with values
-    $stmt->execute([$title, $author, $copyright, $publisher, $remarks, $bookID]);
+    $stmt->execute([$callNo, $title, $author, $copyright, $publisher, $remarks, $id]);
 
     header("Location: ../View/superAdmin.php?msg=updated");
     exit();

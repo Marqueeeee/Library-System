@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register Form</title>
+    <title>Add Book</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
@@ -17,57 +17,65 @@
 
     <div class="container">
         <form action="../Controller/insertBook.php" method="POST">
-        <button class="btn"><a href="../View/superAdmin.php"><i class="bi bi-x-lg"></i></a></button>
-            
-        <div class="header">
-            <img src="../View/SPIST_logo.jpg" alt="SPIST_logo">
-            <h6 class="me-6">Southern Philippines Institute <br>of Science and Technology</h6>
-            
-        </div>
+            <button class="btn"><a href="../View/superAdmin.php"><i class="bi bi-x-lg"></i></a></button>
 
-        <div class="card">
-            <div class="card-body">
-                <div class="card-title">
-                    <div class="icon-box">
-                        <i class="bi bi-book-half me-4 "></i>
-                        <h4>Add Library Book</h4>
+            <div class="header">
+                <img src="../View/SPIST_logo.jpg" alt="SPIST_logo">
+                <h6 class="me-6">Southern Philippines Institute <br>of Science and Technology</h6>
+
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-title">
+                        <div class="icon-box">
+                            <i class="bi bi-book-half me-4 "></i>
+                            <h4>Add Library Book</h4>
+                        </div>
                     </div>
-                </div>
 
-                <div class="card-subtitle"></div>
-                <div class="card-text"></div>
-            
-
-        <div class="form-field">
-            <label for="Title" class="form-label">Book Title *</label>
-            <input type="text" name="title" id="title" class="form-control" placeholder="Atomic Habits" required>
-        </div>
-        
-        
-        <div class="form-field">
-            <label for="Author" class="form-label">Author *</label>
-            <input type="text" name="author" id="author" class="form-control" placeholder="James Clear" required>
-        </div>
-        
-        <div class="form-field">
-            <label for="Copyright" class="form-label">Copyright *</label>
-            <input type="text" name="copyright" id="copyright" class="form-control" placeholder="2020" required>
-        </div>
-        
-        <div class="form-field">
-            <label for="Publisher" class="form-label">Publisher *</label>
-            <input type="text" name="publisher" id="publisher" class="form-control" placeholder="Penguin Random House" required>
-        </div>
+                    <div class="card-subtitle"></div>
+                    <div class="card-text"></div>
 
 
-            <div class="addBook">
-                    <!-- <i class="bi bi-plus-circle me-3"></i>
+                    <div class="form-field">
+                        <label for="callNo" class="form-label">Call Number *</label>
+                        <input type="text" name="callNo" id="callNo" class="form-control" placeholder="Call Number" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="Title" class="form-label">Book Title *</label>
+                        <input type="text" name="title" id="title" class="form-control" placeholder="Title" required>
+                    </div>
+
+
+                    <div class="form-field">
+                        <label for="Author" class="form-label">Author *</label>
+                        <input type="text" name="author" id="author" class="form-control" placeholder="Author" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="Copyright" class="form-label">Copyright *</label>
+                        <input type="text" name="copyright" id="copyright" class="form-control" placeholder="Copyright"
+                            required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="Publisher" class="form-label">Publisher *</label>
+                        <input type="text" name="publisher" id="publisher" class="form-control" placeholder="Publisher"
+                            required>
+                    </div>
+
+
+                    <div class="addBook">
+                        <!-- <i class="bi bi-plus-circle me-3"></i>
                     <label for="quantity">10</label> -->
-                <button class="btn btn-md" type="submit"><i class="bi bi-plus-lg me-2"></i> Add new book</button>
-            </div>
+                        <button class="btn btn-md" type="submit"><i class="bi bi-plus-lg me-2"></i> Add new
+                            book</button>
+                    </div>
 
+                </div>
             </div>
-        </div>
 
         </form>
     </div>

@@ -3,18 +3,19 @@
 require_once "../Config/connDB.php";
 $conn = $connDB->getConn();
 
+$callNo = $_POST['callNo'];
 $title = $_POST["title"];
 $author = $_POST["author"];
-$genre = $_POST["genre"];
-$quantity= $_POST["quantity"];
+$copyright = $_POST["copyright"];
+$publisher= $_POST["publisher"];
 
 
 try {
-    $sql = "INSERT INTO tblbooks (Title, Author, Genre, Quantity) VALUES (?, ?, ?, ?)";
+    $sql = "INSERT INTO tblbooks (CallNo, Title, Author, Copyright, Publisher, Remarks) VALUES (?, ?, ?, ?, ?, ?)";
     // Prepare the SQL query template
     $stmt = $conn->prepare($sql);
     // Execute with values
-    $stmt->execute([$title, $author, $genre, $quantity]);
+    $stmt->execute([$callNo, $title, $author, $copyright, $publisher, "Available"]);
 
     header("Location: ../View/superAdmin.php?msg=added");
     exit();

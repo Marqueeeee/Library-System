@@ -13,7 +13,7 @@ try {
             // Prepare the SQL query template
             break;
         case 2:
-            $sql = "DELETE FROM tblbooks WHERE BookID=?";
+            $sql = "DELETE FROM tblbooks WHERE AccessionNo=?";
             // Prepare the SQL query template
             break;
         case 3:

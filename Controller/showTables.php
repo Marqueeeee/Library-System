@@ -194,8 +194,9 @@
 
                 echo "</form>";
 
-                echo "<button onclick='confirmDelete(" . $row['memberID'] . ",1 )'><i class='bi bi-trash3-fill'></i></button>";
-
+                if ($type == "Admin") {
+                    echo "<button onclick='confirmDelete(" . $row['memberID'] . ",1 )'><i class='bi bi-trash3-fill'></i></button>";
+                }
                 echo "</td>";
                 echo "</tr>";
             }
@@ -265,7 +266,9 @@
 
                     echo "<button type='submit'><i class='bi bi-pencil-square'></i></button>";
                     echo "</form>";
-                    echo "<button onclick='confirmDelete(" . $row['facultyID'] . ",5 )'><i class='bi bi-trash3-fill'></i></button>";
+                    if ($type == "Admin") {
+                        echo "<button onclick='confirmDelete(" . $row['facultyID'] . ",5 )'><i class='bi bi-trash3-fill'></i></button>";
+                    }
                     echo "</td>";
                     echo "</tr>";
                 }
@@ -285,7 +288,7 @@
     function showBooks($conn, $type)
     {
         try {
-            $sql = "SELECT BookID, Title, Author, Genre, Quantity, Status FROM tblbooks";
+            $sql = "SELECT AccessionNo, CallNo, Title, Author, Copyright, Publisher, Remarks FROM tblbooks";
             // Execute the SQL query
             $result = $conn->query($sql);
             // Process the result set
@@ -294,7 +297,8 @@
                     '<thead>
                 <tr>
                     <th>Accession #</th>
-                    <th>Book Title</th>
+                    <th>Call #</th>
+                    <th>Title</th>
                     <th>Author</th>
                     <th>Copyright</th>
                     <th>Publisher</th>
@@ -306,33 +310,45 @@
                 // Output data of each row
                 while ($row = $result->fetch()) {
                     echo "<tr>";
-                    echo "<td>" . $row['BookID'] . "</td>";
-                    echo "<td> <a href='viewBook.php?id=" . $row['BookID'] . "'>" . $row['Title'] . "</a> </td>";
+                    echo "<td>" . $row['AccessionNo'] . "</td>";
+                    echo "<td>" . $row['CallNo'] . "</td>";
+                    echo "<td> <a href='viewBook.php?id=" . $row['AccessionNo'] . "'>" . $row['Title'] . "</a> </td>";
                     echo "<td>" . $row['Author'] . "</td>";
-                    echo "<td>" . $row['Quantity'] . "</td>";    //change to copyright
-                    echo "<td>" . $row['Genre'] . "</td>";      //change to publisher
-    
+                    echo "<td>" . $row['Copyright'] . "</td>";
+                    echo "<td>" . $row['Publisher'] . "</td>";
+
                     //status: Available, Borrowed, Lost, Damaged
-                    switch ($row['Status']) {
-                        case "Available":
+                    switch ($row['Remarks']) {
+                        case "Available": //green
                             echo '<td><span class="badge-status badge-available">Available</span></td>';
                             break;
-                        case "Borrowed":
-                            echo '<td><span class="badge-status badge-borrowed">Out of Stock</span></td>';
+                        case "Borrowed": //yellow
+                            echo '<td><span class="badge-status badge-borrowed">Borrowed</span></td>';
+                            break;
+                        case "Discarded": //black??
+                            echo '<td><span class="badge-status badge-borrowed">Discarded</span></td>';
+                            break;
+                        case "To Carbag": //blue
+                            echo '<td><span class="badge-status badge-borrowed">To Carbag</span></td>';
+                            break;
+                        case "Missing": //red
+                            echo '<td><span class="badge-status badge-borrowed">Missing</span></td>';
                             break;
                     }
                     echo "<td>";
 
                     echo "<form action='updateBook.php' method='POST' style='display:inline;'>";
-                    echo "<input type='hidden' name='id' value='" . htmlspecialchars($row['BookID']) . "'>";
+                    echo "<input type='hidden' name='id' value='" . htmlspecialchars($row['AccessionNo']) . "'>";
+                    echo "<input type='hidden' name='callNo' value='" . htmlspecialchars($row['CallNo']) . "'>";
                     echo "<input type='hidden' name='title' value='" . htmlspecialchars($row['Title']) . "'>";
                     echo "<input type='hidden' name='author' value='" . htmlspecialchars($row['Author']) . "'>";
-                    echo "<input type='hidden' name='genre' value='" . htmlspecialchars($row['Genre']) . "'>";
-                    echo "<input type='hidden' name='quantity' value='" . htmlspecialchars($row['Quantity']) . "'>";
+                    echo "<input type='hidden' name='copyright' value='" . htmlspecialchars($row['Copyright']) . "'>";
+                    echo "<input type='hidden' name='publisher' value='" . htmlspecialchars($row['Publisher']) . "'>";
+                    echo "<input type='hidden' name='remarks' value='" . htmlspecialchars($row['Remarks']) . "'>";
                     echo "<button type='submit'><i class='bi bi-pencil-square'></i></button>";
                     echo "</form>";
                     if ($type == "Admin") {
-                        echo "<button onclick='confirmDelete(" . $row['BookID'] . ",2 )'><i class='bi bi-trash3-fill'></i></button>";
+                        echo "<button onclick='confirmDelete(" . $row['AccessionNo'] . ",2 )'><i class='bi bi-trash3-fill'></i></button>";
                     }
                     echo "</td>";
                     echo "</tr>";

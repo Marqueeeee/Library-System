@@ -46,7 +46,7 @@ function countFaculty($conn)
 function countBooks($conn)
 {
     try {
-        $sql = "SELECT count(BookID) as Count FROM tblbooks";
+        $sql = "SELECT count(AccessionNo) as Count FROM tblbooks";
         // Execute the SQL query
         $result = $conn->query($sql);
         // Process the result set
