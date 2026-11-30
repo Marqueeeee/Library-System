@@ -367,69 +367,96 @@
     function showBorrowed($conn)
     {
         try {
-            $sql = "SELECT BorrowID, Name, MembershipID, BookTitle, BookID, DateBorrowed, DueDate, DATEDIFF(CURRENT_DATE, DueDate) FROM tblborrowedlist";
-            // Execute the SQL query
-            $result = $conn->query($sql);
-            // Process the result set
-            if ($result->rowCount() > 0) {
-                echo                              //Status: Borrowed, Pending, Returned         //Action: Edit, Delete, Print Receipt           
-                    '<thead>                
+            $sql = "
+            SELECT
+                l.BorrowID,
+                l.AccessionNo,
+                b.Title AS BookTitle,
+                m.memberID,
+                CONCAT(m.FirstName, ' ', m.LastName) AS Borrower,
+                l.DateBorrowed,
+                l.DueDate,
+                CASE
+                    WHEN l.DueDate < CURRENT_DATE THEN 'Overdue'
+                    ELSE 'Not overdue'
+                END AS OverdueStatus
+            FROM tblBookLoans AS l
+            INNER JOIN tblBooks AS b
+                ON b.AccessionNo = l.AccessionNo
+            INNER JOIN tblMembers AS m
+                ON m.memberID = l.MembershipID
+            WHERE l.DateReturned IS NULL
+            ORDER BY l.DueDate ASC
+        ";
+
+            $stmt = $conn->query($sql);
+
+            $escape = static function ($value) {
+                return htmlspecialchars((string) ($value ?? ""), ENT_QUOTES, "UTF-8");
+            };
+
+            echo '<thead>
                 <tr>
                     <th>Borrow ID</th>
-                    <th>Timestamp</th>
+                    <th>Accession No.</th>
                     <th>Book Title</th>
-                    <th>Accession #</th>
+                    <th>Member ID</th>
                     <th>Borrower</th>
-                    <th>Account ID</th>
                     <th>Date Borrowed</th>
                     <th>Due Date</th>
-                    <th>Overdue Days </th>
-                    <th>Status </th>
-                    <th>Action</th> 
+                    <th>Overdue Status</th>
+                    <th>Action</th>
                 </tr>
-            </thead>
-            <tbody>';
-                // Output data of each row
-                while ($row = $result->fetch()) {
-                    echo "<tr>";
-                    echo "<td>" . $row['BorrowID'] . "</td>";
-                    echo "<td>" . $row['BorrowID'] . "</td>";           //change to timestamp/
-                    echo "<td>" . $row['BookTitle'] . "</td>";
-                    echo "<td>" . $row['MembershipID'] . "</td>";
-                    echo "<td>" . $row['Name'] . "</td>";
-                    echo "<td>" . $row['BookID'] . "</td>";
-                    echo "<td>" . $row['DateBorrowed'] . "</td>";
-                    echo "<td>" . $row['DueDate'] . "</td>";
-                    echo "<td>" . $row['DATEDIFF(CURRENT_DATE, DueDate)'] . " days</td>";
+              </thead>
+              <tbody>';
 
+            $hasRows = false;
 
-                    // switch ($row['Status']) {
-                    //     case "Overdue":
-                    //         echo '<td><span class="badge-status badge-overdue">Overdue</span></td>';
-                    //         break;
-                    //     case "Borrowed":
-                    //         echo '<td><span class="badge-status badge-borrowed">Borrowed</span></td>';
-                    //         break;
-                    // }
-    
-                    // echo "<td>";
-                    // echo "<button type='submit'><i class='bi bi-pencil-square'></i></button>";
-                    // echo "<button type='submit'><i class='bi bi-trash3-fill'></i></button>";
-                    // echo "<button type='submit'><i class='bi bi-printer'></i></button>";
-                    // echo "</td>";
-    
-                    echo "</tr>";
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $hasRows = true;
+                $borrowID = (int) $row["BorrowID"];
+
+                echo "<tr>";
+                echo "<td>" . $borrowID . "</td>";
+                echo "<td>" . $escape($row["AccessionNo"]) . "</td>";
+                echo "<td>" . $escape($row["BookTitle"]) . "</td>";
+                echo "<td>" . $escape($row["memberID"]) . "</td>";
+                echo "<td>" . $escape($row["Borrower"]) . "</td>";
+                echo "<td>" . $escape($row["DateBorrowed"]) . "</td>";
+                echo "<td>" . $escape($row["DueDate"]) . "</td>";
+
+                if ($row["OverdueStatus"] === "Overdue") {
+                    echo '<td><span class="badge bg-danger">Overdue</span></td>';
+                } else {
+                    echo '<td><span class="badge bg-success">Not overdue</span></td>';
                 }
-                echo "</tbody>";
-                unset($result);
-            } else {
-                echo "No records found.";
+
+                echo "<td>";
+                echo "<form action='markReturned.php' method='POST' "
+                    . "onsubmit=\"return confirm('Mark this book as returned?');\">";
+                echo "<input type='hidden' name='BorrowID' value='" . $borrowID . "'>";
+                echo "<button type='submit' class='btn btn-success btn-sm' "
+                    . "aria-label='Mark as returned' title='Mark as returned'>";
+                echo "<i class='bi bi-arrow-return-left'></i>  Mark as returned";
+                echo "</button>";
+                echo "</form>";
+                echo "</td>";
+
+                echo "</tr>";
             }
 
+            if (!$hasRows) {
+                echo '<tr><td colspan="9">No active loans found.</td></tr>';
+            }
+
+            echo "</tbody>";
+
         } catch (PDOException $e) {
-            echo "Error: " . $e->getMessage();
+            error_log($e->getMessage());
+            echo '<tbody><tr><td colspan="9">Unable to load borrowed books.'.$e->getMessage().'</td></tr></tbody>';
         }
     }
+
 
 
 

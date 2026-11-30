@@ -40,6 +40,14 @@ if ($currentUserId === null || $currentAccount != "Admin") {
             echo '<script> alert("Entry successfully deleted!"); </script>';
         } elseif ($_GET['msg'] == 'error') {
             echo '<script> alert("An unknown error has occurred!"); </script>';
+        } elseif ($_GET['msg'] == 'borrowSuccess') {
+            echo '<script> alert("Book borrowed successfully!"); </script>';
+        } elseif ($_GET['msg'] == 'borrowFailUnavailable') {
+            echo '<script> alert("The book is currently unavailable!"); </script>';
+        } elseif ($_GET['msg'] == 'borrowFail2') {
+            echo '<script> alert("User cannot borrow more than 3 books at a time!"); </script>';
+        } elseif ($_GET['msg'] == 'borrowFail1') {
+            echo '<script> alert("You already borrowed this book!"); </script>';
         }
     }
     ?>
