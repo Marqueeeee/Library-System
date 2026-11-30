@@ -266,9 +266,9 @@
 
                     echo "<button type='submit'><i class='bi bi-pencil-square'></i></button>";
                     echo "</form>";
-                    if ($type == "Admin") {
-                        echo "<button onclick='confirmDelete(" . $row['facultyID'] . ",5 )'><i class='bi bi-trash3-fill'></i></button>";
-                    }
+
+                    echo "<button onclick='confirmDelete(" . $row['facultyID'] . ",5 )'><i class='bi bi-trash3-fill'></i></button>";
+
                     echo "</td>";
                     echo "</tr>";
                 }
