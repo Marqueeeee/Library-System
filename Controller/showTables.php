@@ -432,7 +432,7 @@
                 }
 
                 echo "<td>";
-                echo "<form action='markReturned.php' method='POST' "
+                echo "<form action='../Controller/markReturned.php' method='POST' "
                     . "onsubmit=\"return confirm('Mark this book as returned?');\">";
                 echo "<input type='hidden' name='BorrowID' value='" . $borrowID . "'>";
                 echo "<button type='submit' class='btn btn-success btn-sm' "
@@ -453,18 +453,76 @@
 
         } catch (PDOException $e) {
             error_log($e->getMessage());
-            echo '<tbody><tr><td colspan="9">Unable to load borrowed books.'.$e->getMessage().'</td></tr></tbody>';
+            echo '<tbody><tr><td colspan="9">Unable to load borrowed books.' . $e->getMessage() . '</td></tr></tbody>';
         }
     }
 
+    function showReturned(PDO $conn)
+    {
+        $stmt = $conn->prepare("
+        SELECT
+            bl.BorrowID,
+            bl.AccessionNo,
+            b.Title AS BookTitle,
+            m.memberID AS MemberID,
+            CONCAT(m.FirstName, ' ', m.LastName) AS BorrowedBy,
+            DATE_FORMAT(bl.DateBorrowed, '%m/%d/%Y') AS DateBorrowed,
+            DATE_FORMAT(bl.DueDate, '%m/%d/%Y') AS DueDate,
+            DATE_FORMAT(bl.DateReturned, '%m/%d/%Y') AS ReturnDate,
+            CASE
+                WHEN bl.DateReturned > bl.DueDate THEN 'Overdue'
+                ELSE 'On time'
+            END AS OverdueStatus
+        FROM tblBookLoans AS bl
+        JOIN tblBooks AS b
+            ON b.AccessionNo = bl.AccessionNo
+        JOIN tblMembers AS m
+            ON m.memberID = bl.MembershipID
+        WHERE bl.DateReturned IS NOT NULL
+        ORDER BY bl.DateReturned DESC
+    ");
 
+        $stmt->execute();
+        $returnedLoans = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+        echo '<thead><tr>';
+        echo '<th>BorrowID</th>';
+        echo '<th>AccessionNo</th>';
+        echo '<th>BookTitle</th>';
+        echo '<th>Member ID</th>';
+        echo '<th>Borrowed</th>';
+        echo '<th>DateBorrowed</th>';
+        echo '<th>DueDate</th>';
+        echo '<th>ReturnDate</th>';
+        echo '<th>Overdue status</th>';
+        echo '</tr></thead><tbody>';
 
-    // function showToReturn($conn)
-    
+        foreach ($returnedLoans as $loan) {
+            echo '<tr>';
+            echo '<td>' . htmlspecialchars($loan['BorrowID']) . '</td>';
+            echo '<td>' . htmlspecialchars($loan['AccessionNo']) . '</td>';
+            echo '<td>' . htmlspecialchars($loan['BookTitle']) . '</td>';
+            echo '<td>' . htmlspecialchars($loan['MemberID']) . '</td>';
+            echo '<td>' . htmlspecialchars($loan['BorrowedBy']) . '</td>';
+            echo '<td>' . htmlspecialchars($loan['DateBorrowed']) . '</td>';
+            echo '<td>' . htmlspecialchars($loan['DueDate']) . '</td>';
+            echo '<td>' . htmlspecialchars($loan['ReturnDate']) . '</td>';
+            echo '<td>' . htmlspecialchars($loan['OverdueStatus']) . '</td>';
+            echo '</tr>';
+        }
+
+        if (empty($returnedLoans)) {
+            echo '<tr><td colspan="9">No returned books found.</td></tr>';
+        }
+
+        echo '</tbody>';
+    }
+
+    //showTable for activity logs
+    // function showReturned($conn, $type)
     // {
     //     try {
-    //         $sql = "SELECT BorrowID, Name, MembershipID, BookTitle, BookID, DateBorrowed, DueDate, DATEDIFF(DueDate, CURRENT_DATE) FROM tblborrowedlist";
+    //         $sql = "SELECT ReturnID, Member, BookTitle, BorrowedDate, ReturnedDate, Fine FROM tblreturnedlist";
     //         // Execute the SQL query
     //         $result = $conn->query($sql);
     //         // Process the result set
@@ -472,35 +530,31 @@
     //             echo
     //                 '<thead>
     //             <tr>
-    //                 <th>Borrow ID</th>
-    //                 <th>Borrower Name</th>
-    //                 <th>Account ID</th>
+    //                 <th>ID</th>
+    //                 <th>Timestamp</th>
+    //                 <th>Email</th>
+    //                 <th>Contact</th>
+    //                 <th>Purpose</th>
     //                 <th>Book Title</th>
-    //                 <th>Book ID</th>
-    //                 <th>Date Borrowed</th>
-    //                 <th>Due Date</th>
-    //                 <th>Days Overdue</th>
+    //                 <th>Status</th>
+    
+
     //             </tr>
     //         </thead>
     //         <tbody>';
     //             // Output data of each row
     //             while ($row = $result->fetch()) {
     //                 echo "<tr>";
-    //                 echo "<td>" . $row['BorrowID'] . "</td>";
-    //                 echo "<td>" . $row['Name'] . "</td>";
-    //                 echo "<td>" . $row['MembershipID'] . "</td>";
-    //                 echo "<td>" . $row['BookTitle'] . "</td>";
-    //                 echo "<td>" . $row['BookID'] . "</td>";
-    //                 echo "<td>" . $row['DateBorrowed'] . "</td>";
-    //                 echo "<td>" . $row['DueDate'] . "</td>";
-    
-    //                 if ($row['DATEDIFF(DueDate, CURRENT_DATE)'] <= 0) {
-    //                     echo '<td>0 days</td>';
-    //                 } else {
-    //                     echo '<td><span class="badge-status badge-overdue">' . $row['DATEDIFF(DueDate, CURRENT_DATE)'] . ' day/s</span></td>';
-    //                 }
+    //                 echo "<td>" . $row['ReturnID'] . "</td>";
+    //                 echo "<td>" . $row['ReturnID'] . "</td>";       //change to timestamp
+    //                 echo "<td>" . $row['Member'] . "</td>";         //change to borrower email
+    //                 echo "<td>" . $row['BorrowedDate'] . "</td>";   //change to borrower contact                    
+    //                 echo "<td>" . $row['BookTitle'] . "</td>";      //change to purpose: borrow/return  
+    //                 echo "<td>" . $row['BookTitle'] . "</td>";      //change to book title
+    //                 echo "<td>" . $row['BookTitle'] . "</td>";      //change to status: success/failed
     
     //                 echo "</tr>";
+    
     //             }
     //             echo "</tbody>";
     //             unset($result);
@@ -513,57 +567,6 @@
     //     }
     // }
     
-
-
-    //showTable for activity logs
-    function showReturned($conn, $type)
-    {
-        try {
-            $sql = "SELECT ReturnID, Member, BookTitle, BorrowedDate, ReturnedDate, Fine FROM tblreturnedlist";
-            // Execute the SQL query
-            $result = $conn->query($sql);
-            // Process the result set
-            if ($result->rowCount() > 0) {
-                echo
-                    '<thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Timestamp</th>
-                    <th>Email</th>
-                    <th>Contact</th>
-                    <th>Purpose</th>
-                    <th>Book Title</th>
-                    <th>Status</th>
-
-                    
-                </tr>
-            </thead>
-            <tbody>';
-                // Output data of each row
-                while ($row = $result->fetch()) {
-                    echo "<tr>";
-                    echo "<td>" . $row['ReturnID'] . "</td>";
-                    echo "<td>" . $row['ReturnID'] . "</td>";       //change to timestamp
-                    echo "<td>" . $row['Member'] . "</td>";         //change to borrower email
-                    echo "<td>" . $row['BorrowedDate'] . "</td>";   //change to borrower contact                    
-                    echo "<td>" . $row['BookTitle'] . "</td>";      //change to purpose: borrow/return  
-                    echo "<td>" . $row['BookTitle'] . "</td>";      //change to book title
-                    echo "<td>" . $row['BookTitle'] . "</td>";      //change to status: success/failed
-    
-                    echo "</tr>";
-
-                }
-                echo "</tbody>";
-                unset($result);
-            } else {
-                echo "No records found.";
-            }
-
-        } catch (PDOException $e) {
-            echo "Error: " . $e->getMessage();
-        }
-    }
-
     //supposed showTable for deleteRecently
     
     // function showdeletedRecently($conn, $type)
