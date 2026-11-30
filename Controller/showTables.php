@@ -374,8 +374,8 @@
                 b.Title AS BookTitle,
                 m.memberID,
                 CONCAT(m.FirstName, ' ', m.LastName) AS Borrower,
-                l.DateBorrowed,
-                l.DueDate,
+                DATE_FORMAT(l.DateBorrowed, '%m/%d/%Y') AS DateBorrowed,
+                DATE_FORMAT(l.DueDate, '%m/%d/%Y') AS DueDate,
                 CASE
                     WHEN l.DueDate < CURRENT_DATE THEN 'Overdue'
                     ELSE 'Not overdue'
