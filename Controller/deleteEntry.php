@@ -22,6 +22,9 @@ try {
         case 4:
             $sql = "DELETE FROM tblreturnedlist WHERE ReturnID=?";
             break;
+        case 5:
+            $sql = "DELETE FROM tblstaff WHERE facultyID=?";
+            break;
     }
     $stmt = $conn->prepare($sql);
     $stmt->execute([$entryID]);

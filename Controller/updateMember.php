@@ -20,7 +20,7 @@ $firstName = trim($_POST['firstName'] ?? '');
 $lastName  = trim($_POST['lastName'] ?? '');
 $contact   = trim($_POST['contact'] ?? '');
 $email     = trim($_POST['email'] ?? '');
-
+$accountID = trim($_POST['accountID_display'] ?? '');
 
 if ($firstName === '' || $lastName === '' || $email === '') {
     redirectWithMessage('error');
@@ -62,7 +62,8 @@ try {
                 StudyLevel = ?,
                 ProgramStrand = ?,
                 YearLevel = ?,
-                Section = ?
+                Section = ?,
+                AccountID = ?
             WHERE memberID = ?
         ";
 
@@ -76,6 +77,7 @@ try {
             $programStrand,
             $yearLevel,
             $section,
+            $accountID,
             $memberID
         ]);
 

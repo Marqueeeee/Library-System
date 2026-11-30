@@ -70,14 +70,14 @@ $memberID = postValue('memberID') ?? '';
                 <div class="form-field fieldset" style="margin-bottom: 1.5rem;">
                     <h6>Select role <span class="req">*</span></h6>
                     <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
-                        <label>
+                        <labdel>
                             <input type="radio" name="user-access" value="student"
-                                <?= $role === 'student' ? 'checked' : '' ?>>
+                                <?= $role === 'student' ? 'checked' : '' ?> disabled>
                             Student
                         </label>
                         <label>
                             <input type="radio" name="user-access" value="staff"
-                                <?= $role === 'staff' ? 'checked' : '' ?>>
+                                <?= $role === 'staff' ? 'checked' : '' ?> disabled>
                             Staff
                         </label>
                     </div>
@@ -142,7 +142,7 @@ $memberID = postValue('memberID') ?? '';
                     <div class="form-field">
                         <label for="studentId" class="form-label">Student ID <span class="req">*</span></label>
                         <input type="text" name="accountID_display" id="studentId" class="form-control"
-                               value="<?= $accountID ?>" disabled>
+                               value="<?= $accountID ?>">
                     </div>
                 </div>
 

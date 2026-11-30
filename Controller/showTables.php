@@ -158,7 +158,7 @@
 
                 echo "<input type='hidden' name='memberID' value='"
                     . $escape($row['memberID']) . "'>";
-                
+
                 echo "<input type='hidden' name='accountID' value='"
                     . $escape($row['AccountID']) . "'>";
 
@@ -214,7 +214,7 @@
         // $actionButtons = '<button class="btn btn-primary btn-sm"><i class="bi bi-pencil-square" id="btnEdit"></i></button>
         //                   <button class="btn btn-danger btn-sm"><i class="bi bi-trash3-fill" id="btnDelete"></i></button>';
         try {
-            $sql = "SELECT accountID, firstName, lastName, email FROM accounts where accountType='Faculty'";
+            $sql = "SELECT facultyID, FirstName, LastName, Email, ContactNo FROM tblstaff";
             // Execute the SQL query
             $result = $conn->query($sql);
             // Process the result set
@@ -222,33 +222,50 @@
                 echo
                     '<thead>
                 <tr>
-                    <th>Account ID</th>
-                    <th>Email</th>
+                    <th>Faculty ID</th>
                     <th>First Name</th>
                     <th>Last Name</th>
-                    <th>Contact</th>
+                    <th>Email</th>
+                    <th>Contact No.</th>
                     <th>Actions</th>
                 </tr>
             </thead>
             <tbody>';
+
+                $escape = static function ($value) {
+                    return htmlspecialchars((string) ($value ?? ""), ENT_QUOTES, "UTF-8");
+                };
                 // Output data of each row
                 while ($row = $result->fetch()) {
                     echo "<tr>";
-                    echo "<td>" . $row['accountID'] . "</td>";
-                    echo "<td> <a href='borrowingHistory.php?accountID=" . $row['accountID'] . "'>" . $row['email'] . "</a></td>";
-                    echo "<td>" . $row['firstName'] . "</td>";
-                    echo "<td>" . $row['lastName'] . "</td>";
-                    echo "<td>" . $row['accountID'] . "</td>";      //change to contact
+                    echo "<td>" . $row['facultyID'] . "</td>";
+                    echo "<td>" . $row['FirstName'] . "</td>";
+                    echo "<td>" . $row['LastName'] . "</td>";
+                    echo "<td>" . $row['Email'] . "</td>";
+                    echo "<td>" . $row['ContactNo'] . "</td>";
                     echo "<td>";
 
                     echo "<form action='updateAccount.php' method='POST' style='display:inline;'>";
-                    echo "<input type='hidden' name='accountID' value='" . htmlspecialchars($row['accountID']) . "'>";
-                    echo "<input type='hidden' name='firstName' value='" . htmlspecialchars($row['firstName']) . "'>";
-                    echo "<input type='hidden' name='lastName' value='" . htmlspecialchars($row['lastName']) . "'>";
-                    echo "<input type='hidden' name='email' value='" . htmlspecialchars($row['email']) . "'>";
+                    echo "<input type='hidden' name='facultyID' value='"
+                        . $escape($row['facultyID']) . "'>";
+
+                    echo "<input type='hidden' name='user-access' value='staff'>";
+
+                    echo "<input type='hidden' name='firstName' value='"
+                        . $escape($row['FirstName']) . "'>";
+
+                    echo "<input type='hidden' name='lastName' value='"
+                        . $escape($row['LastName']) . "'>";
+
+                    echo "<input type='hidden' name='email' value='"
+                        . $escape($row['Email']) . "'>";
+
+                    echo "<input type='hidden' name='contact' value='"
+                        . $escape($row['ContactNo']) . "'>";
+
                     echo "<button type='submit'><i class='bi bi-pencil-square'></i></button>";
                     echo "</form>";
-                    echo "<button onclick='confirmDelete(" . $row['accountID'] . ",1 )'><i class='bi bi-trash3-fill'></i></button>";
+                    echo "<button onclick='confirmDelete(" . $row['facultyID'] . ",5 )'><i class='bi bi-trash3-fill'></i></button>";
                     echo "</td>";
                     echo "</tr>";
                 }
