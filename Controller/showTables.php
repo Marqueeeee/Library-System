@@ -6,7 +6,6 @@
 </html>
 
 <style>
-
     tbody td form:nth-last-of-type(1) {
         margin: auto;
     }
@@ -22,7 +21,7 @@
 
     }
 
-    tbody td form button:hover{
+    tbody td form button:hover {
         background-color: #0B5ED7;
         color: #e5e6e9;
         transition: all 0.3s ease;
@@ -45,7 +44,7 @@
         transition: all 0.3s ease;
     }
 
-    tbody td form .bi-printer{
+    tbody td form .bi-printer {
         color: #111113;
         padding: 4px 12px;
         font-size: 1.2rem;
@@ -93,61 +92,122 @@
 
     function showMembers($conn, $type)
     {
-        // $actionButtons = '<button class="btn btn-primary btn-sm"><i class="bi bi-pencil-square" id="btnEdit"></i></button>
-        //                   <button class="btn btn-danger btn-sm"><i class="bi bi-trash3-fill" id="btnDelete"></i></button>';
         try {
-            $sql = "SELECT accountID, firstName, lastName, email FROM accounts where accountType='User'";
-            // Execute the SQL query
-            $result = $conn->query($sql);
-            // Process the result set
-            if ($result->rowCount() > 0) {
-                echo
-                    '<thead>
+            $sql = "
+            SELECT
+                memberID,
+                AccountID,
+                FirstName,
+                LastName,
+                Email,
+                StudyLevel,
+                ProgramStrand,
+                YearLevel,
+                Section,
+                ContactNo
+            FROM tblMembers
+            ORDER BY memberID
+        ";
+
+            $stmt = $conn->query($sql);
+            $members = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+            if (!$members) {
+                echo "<p>No records found.</p>";
+                return;
+            }
+
+            $escape = static function ($value) {
+                return htmlspecialchars((string) ($value ?? ""), ENT_QUOTES, "UTF-8");
+            };
+
+            echo '<thead>
                 <tr>
-                    <th>Account ID</th>
+                    <th>Student ID</th>
                     <th>Email</th>
                     <th>First Name</th>
                     <th>Last Name</th>
-                    <th>Grade & Section</th>
+                    <th>School Level</th>
+                    <th>Program/Strand</th>
+                    <th>Year Level</th>
+                    <th>Section</th>
                     <th>Contact</th>
                     <th>Actions</th>
                 </tr>
-            </thead>
-            <tbody>';
-                // Output data of each row
-                while ($row = $result->fetch()) {
-                    echo "<tr>";
-                    echo "<td>" . $row['accountID'] . "</td>";
-                    echo "<td> <a href='borrowingHistory.php?accountID=" . $row['accountID'] . "'>" . $row['email'] . "</a> </td>";          
-                    echo "<td>" . $row['firstName'] . "</td>";
-                    echo "<td>" . $row['lastName'] . "</td>";
-                    echo "<td>" . $row['lastName'] . "</td>";
-                    echo "<td>" . $row['accountID'] . "</td>";          //change to contact
-                    echo "<td>";
+              </thead>
+              <tbody>';
 
-                    echo "<form action='updateAccount.php' method='POST' style='display:inline;'>";
-                    echo "<input type='hidden' name='accountID' value='" . htmlspecialchars($row['accountID']) . "'>";
-                    echo "<input type='hidden' name='firstName' value='" . htmlspecialchars($row['firstName']) . "'>";
-                    echo "<input type='hidden' name='lastName' value='" . htmlspecialchars($row['lastName']) . "'>";
-                    echo "<input type='hidden' name='email' value='" . htmlspecialchars($row['email']) . "'>";
-                    echo "<button type='submit'><i class='bi bi-pencil-square'></i></button>";
-                    echo "</form>";
-                    if ($type == "Admin") {
-                        echo "<button onclick='confirmDelete(" . $row['accountID'] . ",1 )'><i class='bi bi-trash3-fill'></i></button>";
-                    }
-                    echo "</td>";
-                    echo "</tr>";
-                }
-                echo "</tbody>";
-                unset($result);
-            } else {
-                echo "No records found.";
+            foreach ($members as $row) {
+                $memberID = (int) $row["memberID"];
+
+                echo "<tr>";
+                echo "<td>" . $escape($row["AccountID"]) . "</td>";
+                echo "<td><a href='borrowingHistory.php?accountID="
+                    . rawurlencode((string) $row["AccountID"]) . "'>"
+                    . $escape($row["Email"]) . "</a></td>";
+                echo "<td>" . $escape($row["FirstName"]) . "</td>";
+                echo "<td>" . $escape($row["LastName"]) . "</td>";
+                echo "<td>" . $escape($row["StudyLevel"]) . "</td>";
+                echo "<td>" . $escape($row["ProgramStrand"]) . "</td>";
+                echo "<td>" . $escape($row["YearLevel"]) . "</td>";
+                echo "<td>" . $escape($row["Section"]) . "</td>";
+                echo "<td>" . $escape($row["ContactNo"]) . "</td>";
+                echo "<td>";
+
+                echo "<form action='updateAccount.php' method='POST' style='display:inline;'>";
+
+                echo "<input type='hidden' name='memberID' value='"
+                    . $escape($row['memberID']) . "'>";
+                
+                echo "<input type='hidden' name='accountID' value='"
+                    . $escape($row['AccountID']) . "'>";
+
+                echo "<input type='hidden' name='user-access' value='student'>";
+
+                echo "<input type='hidden' name='firstName' value='"
+                    . $escape($row['FirstName']) . "'>";
+
+                echo "<input type='hidden' name='lastName' value='"
+                    . $escape($row['LastName']) . "'>";
+
+                echo "<input type='hidden' name='email' value='"
+                    . $escape($row['Email']) . "'>";
+
+                echo "<input type='hidden' name='contact' value='"
+                    . $escape($row['ContactNo']) . "'>";
+
+                echo "<input type='hidden' name='studyLevel' value='"
+                    . $escape($row['StudyLevel']) . "'>";
+
+                echo "<input type='hidden' name='yearLevel' value='"
+                    . $escape($row['YearLevel']) . "'>";
+
+                echo "<input type='hidden' name='section' value='"
+                    . $escape($row['Section']) . "'>";
+
+                echo "<input type='hidden' name='programStrand' value='"
+                    . $escape($row['ProgramStrand']) . "'>";
+
+                echo "<button type='submit' class='btn btn-primary btn-sm' aria-label='Edit member'>";
+                echo "<i class='bi bi-pencil-square'></i>";
+                echo "</button>";
+
+                echo "</form>";
+
+                echo "<button onclick='confirmDelete(" . $row['memberID'] . ",1 )'><i class='bi bi-trash3-fill'></i></button>";
+
+                echo "</td>";
+                echo "</tr>";
             }
 
+            echo "</tbody>";
+
         } catch (PDOException $e) {
-            echo "Error: " . $e->getMessage();
+            error_log($e->getMessage());
+            echo "<p>Unable to load member records.</p>";
         }
     }
+
 
     function showFaculty($conn)
     {
@@ -203,7 +263,7 @@
         }
     }
 
-    
+
 
     function showBooks($conn, $type)
     {
@@ -234,8 +294,8 @@
                     echo "<td>" . $row['Author'] . "</td>";
                     echo "<td>" . $row['Quantity'] . "</td>";    //change to copyright
                     echo "<td>" . $row['Genre'] . "</td>";      //change to publisher
-
-                                                                //status: Available, Borrowed, Lost, Damaged
+    
+                    //status: Available, Borrowed, Lost, Damaged
                     switch ($row['Status']) {
                         case "Available":
                             echo '<td><span class="badge-status badge-available">Available</span></td>';
@@ -318,14 +378,14 @@
                     //         echo '<td><span class="badge-status badge-borrowed">Borrowed</span></td>';
                     //         break;
                     // }
-
+    
                     // echo "<td>";
                     // echo "<button type='submit'><i class='bi bi-pencil-square'></i></button>";
                     // echo "<button type='submit'><i class='bi bi-trash3-fill'></i></button>";
                     // echo "<button type='submit'><i class='bi bi-printer'></i></button>";
                     // echo "</td>";
-
-                    echo"</tr>";
+    
+                    echo "</tr>";
                 }
                 echo "</tbody>";
                 unset($result);
@@ -373,13 +433,13 @@
     //                 echo "<td>" . $row['BookID'] . "</td>";
     //                 echo "<td>" . $row['DateBorrowed'] . "</td>";
     //                 echo "<td>" . $row['DueDate'] . "</td>";
-
+    
     //                 if ($row['DATEDIFF(DueDate, CURRENT_DATE)'] <= 0) {
     //                     echo '<td>0 days</td>';
     //                 } else {
     //                     echo '<td><span class="badge-status badge-overdue">' . $row['DATEDIFF(DueDate, CURRENT_DATE)'] . ' day/s</span></td>';
     //                 }
-
+    
     //                 echo "</tr>";
     //             }
     //             echo "</tbody>";
@@ -387,13 +447,13 @@
     //         } else {
     //             echo "No records found.";
     //         }
-
+    
     //     } catch (PDOException $e) {
     //         echo "Error: " . $e->getMessage();
     //     }
     // }
+    
 
-   
 
     //showTable for activity logs
     function showReturned($conn, $type)
@@ -429,7 +489,7 @@
                     echo "<td>" . $row['BookTitle'] . "</td>";      //change to purpose: borrow/return  
                     echo "<td>" . $row['BookTitle'] . "</td>";      //change to book title
                     echo "<td>" . $row['BookTitle'] . "</td>";      //change to status: success/failed
-                    
+    
                     echo "</tr>";
 
                 }
@@ -445,7 +505,7 @@
     }
 
     //supposed showTable for deleteRecently
-
+    
     // function showdeletedRecently($conn, $type)
     // {
     //     try {
@@ -465,8 +525,8 @@
     //                 <th>Book Title</th>
     //                 <th>Status</th>
     //                 <th>Action</th>
+    
 
-                    
     //             </tr>
     //         </thead>
     //         <tbody>';
@@ -482,24 +542,24 @@
     //                 echo "<td>" . $row['BookTitle'] . "</td>";      //change to status: success/failed
     //                 echo "<td><button class='btn btn-outline-success'><i class='bi bi-arrow-counterclockwise'></i> Restore</button></td>";
     //                 echo "</tr>";
-
+    
     //             }
     //             echo "</tbody>";
     //             unset($result);
     //         } else {
     //             echo "No records found.";
     //         }
-
+    
     //     } catch (PDOException $e) {
     //         echo "Error: " . $e->getMessage();
     //     }
     // }
-
-
-
     
-    //supposedshowTable for reports 
 
+
+
+    //supposedshowTable for reports 
+    
     // function showBorrowed($conn)
     // {
     //     try {
@@ -537,7 +597,7 @@
     //                 echo "<td>" . $row['DateBorrowed'] . "</td>";
     //                 echo "<td>" . $row['DueDate'] . "</td>";
     //                 echo "<td>" . $row['DATEDIFF(CURRENT_DATE, DueDate)'] . " days</td>";
-
+    
 
     //                 // switch ($row['Status']) {
     //                 //     case "Overdue":
@@ -547,13 +607,13 @@
     //                 //         echo '<td><span class="badge-status badge-borrowed">Borrowed</span></td>';
     //                 //         break;
     //                 // }
-
+    
     //                 // echo "<td>";
     //                 // echo "<button type='submit'><i class='bi bi-pencil-square'></i></button>";
     //                 // echo "<button type='submit'><i class='bi bi-trash3-fill'></i></button>";
     //                 // echo "<button type='submit'><i class='bi bi-printer'></i></button>";
     //                 // echo "</td>";
-
+    
     //                 echo"</tr>";
     //             }
     //             echo "</tbody>";
@@ -561,12 +621,12 @@
     //         } else {
     //             echo "No records found.";
     //         }
-
+    
     //     } catch (PDOException $e) {
     //         echo "Error: " . $e->getMessage();
     //     }
     // }
-
+    
 
     ?>
 </body>

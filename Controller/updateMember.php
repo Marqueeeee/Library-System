@@ -1,31 +1,117 @@
 <?php
 
 require_once "../Config/connDB.php";
+
 $conn = $connDB->getConn();
 
-$accountID = $_POST['accountID'];
-$fName = $_POST['firstName'];
-$lName = $_POST['lastName'];
-$email = $_POST['email'];
-//$creditPoints;
-
-
-try {
-    $sql = "UPDATE accounts SET firstName=?, lastName=?, email=? WHERE accountID=?";
-    // Prepare the SQL query template
-    $stmt = $conn->prepare($sql);
-    // Execute with values
-    $stmt->execute([$fName, $lName, $email, $accountID]);
-
-    header("Location: ../View/superAdmin.php?msg=updated");
-    exit();
-    
-} catch (PDOException $e) {
-    echo "Error: " . $e->getMessage();
-
-    header("Location: ../View/superAdmin.php?msg=error");
+function redirectWithMessage(string $message): never
+{
+    header("Location: ../View/superAdmin.php?msg=" . urlencode($message));
     exit();
 }
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    redirectWithMessage('error');
+}
 
-?>
+$role = $_POST['user-access'] ?? '';
+
+$firstName = trim($_POST['firstName'] ?? '');
+$lastName  = trim($_POST['lastName'] ?? '');
+$contact   = trim($_POST['contact'] ?? '');
+$email     = trim($_POST['email'] ?? '');
+
+
+if ($firstName === '' || $lastName === '' || $email === '') {
+    redirectWithMessage('error');
+}
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    redirectWithMessage('error');
+}
+
+try {
+    if ($role === 'student') {
+        $memberID = filter_input(INPUT_POST, 'memberID', FILTER_VALIDATE_INT);
+
+        if (!$memberID) {
+            redirectWithMessage('error');
+        }
+
+        $studyLevel    = trim($_POST['studyLevel'] ?? '');
+        $programStrand = trim($_POST['programStrand'] ?? '');
+        $yearLevel     = trim($_POST['yearLevel'] ?? '');
+        $section       = trim($_POST['section'] ?? '');
+
+        $allowedLevels = ['elementary', 'junior-high', 'senior-high', 'college'];
+
+        if (
+            !in_array($studyLevel, $allowedLevels, true) ||
+            $yearLevel === '' ||
+            $section === ''
+        ) {
+            redirectWithMessage('error');
+        }
+
+        $sql = "
+            UPDATE tblmembers
+            SET FirstName = ?,
+                LastName = ?,
+                ContactNo = ?,
+                Email = ?,
+                StudyLevel = ?,
+                ProgramStrand = ?,
+                YearLevel = ?,
+                Section = ?
+            WHERE memberID = ?
+        ";
+
+        $stmt = $conn->prepare($sql);
+        $stmt->execute([
+            $firstName,
+            $lastName,
+            $contact,
+            $email,
+            $studyLevel,
+            $programStrand,
+            $yearLevel,
+            $section,
+            $memberID
+        ]);
+
+    } elseif ($role === 'staff') {
+        $facultyID = filter_input(INPUT_POST, 'facultyID', FILTER_VALIDATE_INT);
+
+        if (!$facultyID) {
+            redirectWithMessage('error');
+        }
+
+        $sql = "
+            UPDATE tblstaff
+            SET FirstName = ?,
+                LastName = ?,
+                ContactNo = ?,
+                Email = ?
+            WHERE facultyID = ?
+        ";
+
+        $stmt = $conn->prepare($sql);
+        $stmt->execute([
+            $firstName,
+            $lastName,
+            $contact,
+            $email,
+            $facultyID
+        ]);
+
+    } else {
+        redirectWithMessage('error');
+    }
+
+    redirectWithMessage('updated');
+
+} catch (PDOException $e) {
+    // Log the exception server-side; avoid exposing database details to users.
+    error_log($e->getMessage());
+    redirectWithMessage('error' . $e->getMessage());
+}

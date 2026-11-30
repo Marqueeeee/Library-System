@@ -6,7 +6,7 @@ $conn = $connDB->getConn();
 
 function redirectWithMessage($message)
 {
-    header("Location: ../View/dashboard.php?msg=" . urlencode($message));
+    header("Location: ../View/superAdmin.php?msg=" . urlencode($message));
     exit();
 }
 

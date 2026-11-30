@@ -28,13 +28,6 @@
                 <input type="text" name="firstName" id="firstName" class="form-control" placeholder="First Name" maxlength="20" required>
                 <input type="text" name="lastName" id="lastName" class="form-control" placeholder="Last Name" maxlength="20" required>
             </div>
-
-            <div class="input-group mb-4">
-                <span class="input-group-text"><i class="bi bi-mortarboard"></i></span>
-                <input type="text" name="gradeLevel" id="gradeLevel" class="form-control" placeholder="Grade Level" maxlength="8" required>
-                <input type="text" name="section" id="section" class="form-control" placeholder="Section" maxlength="12" required>
-            </div>
-
             
             <div class="input-group mb-4">
                 <span class="input-group-text"><i class="bi bi-envelope"></i></span>
@@ -57,11 +50,12 @@
 
             <p class="form-text">
                 <span class="req">* </span>Use your SPIST valid email address. <br>
-                <span class="req">* </span>Your password must have 8-20 characters. <br>
-                <span class="req">* </span>Must contain letters [(A-Z)(a-z)].      <br>
-                <span class="req">* </span>Must contain numbers [(0-9)].                            <br>
-                <span class="req">* </span>Must have special symbol [(!@#$%^&*()-+)].       <br>
-                <span class="req">* </span>Grade level for College student format (e.g., 1st-Year, 2nd-Year, etc.).
+                <span class="req">* </span>Make sure to have your information added to the system by the librarian. <br>
+                <span class="req">* </span>Your password must: <br>
+                <span class="req">* </span>have 8-20 characters. <br>
+                <span class="req">* </span>contain letters [(A-Z)(a-z)].      <br>
+                <span class="req">* </span>contain numbers [(0-9)].                            <br>
+                <span class="req">* </span>have special symbol [(!@#$%^&*()-+)].       <br>
             </p>
 
 

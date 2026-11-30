@@ -9,7 +9,7 @@ $entryID = $_GET['entryID'];
 try {
     switch ($tableID) {
         case 1:
-            $sql = "DELETE FROM accounts WHERE accountID=?";
+            $sql = "DELETE FROM tblmembers WHERE memberID=?";
             // Prepare the SQL query template
             break;
         case 2:
@@ -26,13 +26,13 @@ try {
     $stmt = $conn->prepare($sql);
     $stmt->execute([$entryID]);
 
-    header("Location: ../View/adminDash.php?msg=deleted");
+    header("Location: ../View/superAdmin.php?msg=deleted");
     exit();
 
 } catch (PDOException $e) {
     echo "Error: " . $e->getMessage();
 
-    header("Location: ../View/adminDash.php?msg=error");
+    header("Location: ../View/superAdmin.php?msg=error");
     exit();
 }
 
