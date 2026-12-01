@@ -25,7 +25,74 @@ body{
     
     width: 100%;
     min-height: 100vh;
-    background-color: var(--main-color--);
+    background: url('spist_ofc-bg.jpg') center/cover;
+    background-image: linear-gradient(to right,
+     rgb(10, 41, 0, 1) 10%, 
+     rgba(10, 41, 0, 0.8) 30%, 
+     rgba(10, 41, 0, 0.6) 40%, 
+     rgba(10, 41, 0, 0.4) 60%, 
+     rgba(10, 41, 0, 0.2) 65%, 
+     rgba(10, 41, 0, 0.0) 100%), 
+     url('spist_ofc-bg.jpg');
+    
+     backdrop-filter:blur(4px);
+     background-repeat: no-repeat;
+
+}
+
+.icon-box.left {
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    top: 3rem;
+    left: 3rem;
+
+}
+
+.icon-box.left img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-right: 1rem;
+    background-size: cover;
+}
+
+.icon-box.left h1 {
+    font-family: var(--font-family-inter);
+    color: var(--text-color--);
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: -1px;
+    margin-left: 2rem;
+}
+
+.icon-box {
+    text-align: center;
+}
+
+.login-register-texts {
+    position: absolute;
+    top: 40%;
+    left: 15%;
+    color: var(--text-color--);
+    z-index: 10;
+}
+
+.login-register-texts span {
+    font-size: 1.5rem;
+}
+
+.login-register-texts h1 {
+    font-family: var(--font-family-inter);
+    font-weight: 800;
+    font-size: 40px;
+    margin-bottom: 0.5rem;
+    letter-spacing: -1px;
+}
+
+.login-register-texts h5 {
+    font-weight: 300;
+    font-size: 20px;
 }
 
 .container {
@@ -33,15 +100,16 @@ body{
     max-width: 600px;
     height: 60dvh;
     background-color: var(--text-color--);
-    border-radius: 8px;
-    padding: 0.2rem 2rem;
+    border-radius: 16px;
+    padding: 0.2rem 1rem;
     position: absolute;
     top: 50%;
-    left: 50%;
-    transform: translate(-50%, -55%);
+    right: 15%;
+    transform: translate(-10%, -50%);
     overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--text-color--) var(--main-color--);
+    scrollbar-width: thick;
+    scrollbar-color: var(--main-color--) var(--text-color--);
+    transition: 0.3s ease-in-out;
 
 
 }
@@ -54,21 +122,23 @@ body{
 .header {
     display: flex;
     color: var(--main-color--);
+    justify-content: flex-start;
     
 }
 
 .header img {
-    width: 70px;
-    height: 70px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
     margin-right: 1rem;
     background-size: cover;
 }
 
+
 .header h6 {
     color: var(--alt-text-color);
-    font-size: 0.8rem;
-    margin-top: 0.5rem;
+    font-size: 16px;
+    margin-top: 16px;
     font-weight: 500;
 }
 
@@ -95,7 +165,7 @@ form .bi-x-lg:hover {
 
 .icon-box {
     display: flex;
-    margin-bottom: 1rem;
+    margin-bottom: 2rem;
     color: var(--main-color--);
     justify-content: center;
     align-items: center;
@@ -112,7 +182,7 @@ form .bi-x-lg:hover {
 
 .icon-box  h6 {
     color: var(--alt-text-color);
-    font-size: 0.8rem;
+    font-size: 12px;
     margin-top: 0.5rem;
 }
 
@@ -124,7 +194,6 @@ form .bi-x-lg:hover {
     
     font-size: 1.5rem;
     font-weight: 700;
-    
     
 }
 

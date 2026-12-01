@@ -15,14 +15,23 @@
 </head>
 
 <body>
+<div class="icon-box left">
+        <img src="View/SPIST_logo.jpg" alt="Logo" class="img-fluid">
+        <h1>SOUTHERN PHILIPPINES INSTITUTE OF SCIENCE AND TECHNOLOGY - ANABU CAMPUS</h1>
+    </div>
+    <div class="login-register-texts">
+        <span>WELCOME TO</span>
+        <h1>SPIST - LIBRARY SYSTEM </h1>
+        <h5>Borrow, return, and manage books effortlessly. </h5>
+    </div>
 
     <div class="container">
         <form action="Controller/registrationController.php" method="POST">
             <div class="icon-box">
                 <img src="View/SPIST_logo.jpg" alt="Logo" class="img-fluid">
-                <h3>Create an Account</h3>
             </div>
-
+            <h3>Create an Account</h3>
+            
             <div class="input-group mb-4">
                 <span class="input-group-text"><i class="bi bi-person"></i></span>
                 <input type="text" name="firstName" id="firstName" class="form-control" placeholder="First Name" maxlength="20" required>

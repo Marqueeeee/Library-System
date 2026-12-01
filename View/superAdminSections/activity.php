@@ -4,7 +4,7 @@
             <div class="panel">
                 <div class="section-heading">
                     <div class="icon-box">
-                        <i class="bi bi-file-text"></i>
+                        <i class="bi bi-file-text-fill"></i>
                         <span>Activity Log Section</span>
                     </div>
                 </div>

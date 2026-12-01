@@ -4,7 +4,7 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header" style="background-color: rgba(160, 20, 20, 0.95);">
-                        <i class="bi bi-exclamation-diamond-fill  bi-exclamation-diamond-lg me-2"></i>
+                        <i class="bi bi-exclamation-diamond-fill  bi-exclamation-diamond-lg me-2 text-white"></i>
                         <h3 style="color: white; margin: auto 4px;">Exit System</h3>
                         <button class="btn-close me-2" data-bs-dismiss="modal"></button>
                     </div>
@@ -19,11 +19,11 @@
             </div>
         </div>
 
-        <div class="modal fade" id="exitModal-user" tabindex="-1">
+        <div class="modal fade" id="exitModal-user" tabindex="-1">style="background-color: rgba(160, 20, 20, 0.95);"
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header" style="background-color: rgba(160, 20, 20, 0.95);">
-                        <i class="bi bi-exclamation-diamond-fill  bi-exclamation-diamond-lg me-2"></i>
+                        <i class="bi bi-exclamation-diamond-fill  bi-exclamation-diamond-lg me-2 text-white"></i>
                         <h3 style="color: white; margin: auto 4px;">Sign Out</h3>
                         <button class="btn-close me-2" data-bs-dismiss="modal"></button>
                     </div>
