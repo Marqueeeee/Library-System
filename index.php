@@ -18,30 +18,39 @@
 </head>
 
 <body>
+
+    <div class="icon-box left">
+        <img src="View/SPIST_logo.jpg" alt="Logo" class="img-fluid">
+        <h1>SOUTHERN PHILIPPINES INSTITUTE OF SCIENCE AND TECHNOLOGY - ANABU CAMPUS</h1>
+    </div>
+    <div class="login-register-texts">
+        <span>WELCOME TO</span>
+        <h1>SPIST - LIBRARY SYSTEM </h1>
+        <h5>Borrow, return, and manage books effortlessly. </h5>
+    </div>
     
-    
-    <!-- <img src="View/spist_ofc-bg.jpg" alt="school background" class="img-fluid bg-image"> -->
     <div class="container">
+
         <form action="Controller/loginController.php" method="POST">
 
             <div class="icon-box">
                 <img src="View/SPIST_logo.jpg" alt="Logo" class="img-fluid">
-                <h3>SPIST-Library System</h3>
             </div>
+            <h3>LOGIN ACCOUNT</h3>
             
             <div class="input-group mb-4">
                 <span class="input-group-text"><i class="bi bi-envelope"></i></span>
                 <input type="email" name="email" id="email" class="form-control" placeholder="Email" required>
             </div>
 
-            <div class="input-group mb-2">
+            <div class="input-group mb-5">
                 <span class="span input-group-text "><i class="bi bi-lock"></i></span>
                 <input type="password" name="pass" id="pass" class="form-control" placeholder="Password" minlength="8" maxlength="20" pattern="[A-Za-z0-9]{8,20}" required>
 
                 <i class="bi bi-eye-slash log" id="togglePass"></i>
             </div>
             
-            <p class="reset"><a href="reset.php">Forgot your password?</a></span></p>
+            <!-- <p class="reset"><a href="reset.php">Forgot your password?</a></span></p> -->
             <button class="btn btn-md btn-login" type="submit">Login</button>
 
             <footer> <p class="register">Don't have an account yet? <a href="register.php">Register</a></p></footer>
@@ -50,9 +59,9 @@
             <div class="modal fade" id="modal" tabindex="-1">
                 <div class="modal-dialog">
                     <div class="modal-content">
-                        <div class="modal-header">
-                            <i class="bi bi-exclamation-diamond me-2"></i>
-                            <h5 style="color: red;">Login Error</h5>
+                        <div class="modal-header" style="background-color: rgba(160, 20, 20, 0.95);">
+                            <i class="bi bi-exclamation-diamond-fill me-2 text-white"></i>
+                            <h5 style="color: white;">Login Error</h5>
                         </div>
                         <div class="modal-body"
                             style="text-align: center; background-color:  white; color: rgba(226, 11, 11, 0.952);"
@@ -61,7 +70,7 @@
                         </div>
                         <form>
                             <div class="modal-footer">
-                                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">OK</button>
+                                <button type="button" class="btn btn-danger pe-5 ps-5" data-bs-dismiss="modal">OK</button>
                             </div>
                         </form>
                     </div>

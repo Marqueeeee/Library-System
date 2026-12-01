@@ -14,6 +14,12 @@
 </head>
 
 <body>
+    
+        <div class="login-register-texts">
+            <span>WELCOME TO</span>
+            <h1>SPIST - LIBRARY SYSTEM </h1>
+            <h5>Borrow, return, and manage books effortlessly. </h5>
+        </div>
 
     <div class="container">
         <form action="../Controller/insertMember.php" method="POST">
@@ -22,7 +28,7 @@
             
         <div class="header">
             <img src="../View/SPIST_logo.jpg" alt="SPIST_logo">
-            <h6 class="me-6">Southern Philippines Institute <br>of Science and Technology</h6>
+            <h6>SOUTHERN PHILIPPINES INSTITUTE OF SCIENCE <br>AND TECHNOLOGY - ANABU CAMPUS</h6>
             
         </div>
 
@@ -30,6 +36,7 @@
             <div class="card-body">
                 <div class="card-title">
                     <div class="icon-box">
+                        
                         <i class="bi bi-arrow-left me-4 pb-2"></i>
                         <h4>Return Book</h4>
                     </div>
