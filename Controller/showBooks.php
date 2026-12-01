@@ -70,7 +70,7 @@ function borrowingBooks(PDO $conn): void
                 FROM tblBookLoans AS l
                 INNER JOIN tblBooks AS b ON b.AccessionNo = l.AccessionNo
                 WHERE l.Status = :status
-                  AND l.MembershipID = ". $_SESSION['user_id'] ."
+                  AND l.MembershipID = :membershipID
                   AND l.DateReturned IS NULL
                 ORDER BY l.DueDate ASC";
 
@@ -85,10 +85,25 @@ function borrowingBooks(PDO $conn): void
             return;
         }
 
-        echo '<div class="row row-cols-1 row-cols-md-4 g-3 flex-wrap">';
+        echo '<div class="row row-cols-1 row-cols-md-5 g-3 flex-wrap">';
 
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+
+            $abbr = '';
+            foreach (preg_split('/\s+/', trim($row['BookTitle'])) as $word) {
+                if ($word !== '') {
+                    $abbr .= strtoupper(substr($word, 0, 1));
+                }
+                if (strlen($abbr) >= 5) {
+                    break;
+                }
+            }
+
             echo '<div class="col"><div class="card"><div class="card-body">';
+            echo '<div class="book-front" style="background-color: #1a5c2a;">';
+            echo '<h3 class="bookTitle">' . htmlspecialchars($abbr, ENT_QUOTES, 'UTF-8') . '</h3>';
+            echo '</div>';
+
             echo '<span class="badge text-bg-primary">Status: '
                 . htmlspecialchars($row['OverdueStatus'], ENT_QUOTES, 'UTF-8') . '</span>';
             echo '<h5 class="card-title">'
@@ -122,7 +137,7 @@ function showReturnedBooks(PDO $conn): void
                 FROM tblBookLoans AS l
                 INNER JOIN tblBooks AS b ON b.AccessionNo = l.AccessionNo
                 WHERE l.Status = :status
-                  AND l.MembershipID = ". $_SESSION['user_id'] ."
+                  AND l.MembershipID = :membershipID
                   AND l.DateReturned IS NOT NULL
                 ORDER BY l.DateReturned DESC";
 
