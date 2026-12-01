@@ -201,41 +201,42 @@ if (isset($_GET["api"])) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Library NFC Demo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
 <body class="bg-light">
-<main class="container py-5">
-  <h1 class="mb-4">Library NFC</h1>
-  <div id="status" class="alert alert-secondary">Ready.</div>
+    <main class="container py-5">
+    <h1 class="mb-4 fw-bold"><i class="bi bi-upc-scan me-3"></i>Library NFC</h1>
+    <div id="status" class="alert alert-info">Ready.</div>
 
-  <div class="card mb-4">
-    <div class="card-body">
-      <h2 class="h5">Write a tag</h2>
-      <div class="row g-3">
-        <div class="col-md-6">
-          <label class="form-label" for="memberId">Member ID</label>
-          <input class="form-control" id="memberId" autocomplete="off">
-          <button class="btn btn-outline-primary mt-2" onclick="writeTag('M','memberId')">
-            Write member tag
-          </button>
+    <div class="card mb-4">
+        <div class="card-body">
+        <h2 class="h5 fw-bold">Write a tag</h2>
+        <div class="row g-3">
+            <div class="col-md-6">
+            <label class="form-label" for="memberId">Member ID</label>
+            <input class="form-control" id="memberId" autocomplete="off">
+            <button class="btn btn-outline-primary mt-2" onclick="writeTag('M','memberId')">
+                Write member tag
+            </button>
+            </div>
+            <div class="col-md-6">
+            <label class="form-label" for="accessionNo">Accession No.</label>
+            <input class="form-control" id="accessionNo" autocomplete="off">
+            <button class="btn btn-outline-primary mt-2" onclick="writeTag('A','accessionNo')">
+                Write book tag
+            </button>
+            </div>
         </div>
-        <div class="col-md-6">
-          <label class="form-label" for="accessionNo">Accession No.</label>
-          <input class="form-control" id="accessionNo" autocomplete="off">
-          <button class="btn btn-outline-primary mt-2" onclick="writeTag('A','accessionNo')">
-            Write book tag
-          </button>
         </div>
-      </div>
     </div>
-  </div>
 
-  <div class="d-flex gap-2">
-    <button class="btn btn-success" onclick="start('BORROW')">Borrow book</button>
-    <button class="btn btn-warning" onclick="start('RETURN')">Return book</button>
-  </div>
-</main>
+    <div class="d-flex gap-2">
+        <button class="btn btn-success" onclick="start('BORROW')"><i class="bi bi-bag-plus me-2"></i>Borrow book</button>
+        <button class="btn btn-warning" onclick="start('RETURN')"><i class="bi bi-arrow-return-left me-2"></i>Return book</button>
+    </div>
+    </main>
 <script>
 const statusBox = document.getElementById("status");
 
