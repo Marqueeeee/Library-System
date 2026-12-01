@@ -50,8 +50,8 @@
 
             <div class="input-group mb-3">
                 <span class="span input-group-text "><i class="bi bi-lock"></i></span>
-                <input type="password" name="pass" id="pass" class="form-control" placeholder="Password" required  minlength="8" maxlength="20" pattern="[A-Za-z0-9]{8,20}" >
-                <input type="password" name="confirmPass" id="confirmPass" class="form-control" placeholder="Confirm Password" required  minlength="8" maxlength="20" pattern="[A-Za-z0-9]{8,20}">
+                <input type="password" name="pass" id="pass" class="form-control" placeholder="Password" required  minlength="8" maxlength="20" pattern="\S{8,20}">
+                <input type="password" name="confirmPass" id="confirmPass" class="form-control" placeholder="Confirm Password" required  minlength="8" maxlength="20" pattern="\S{8,20}">
             
                 <i class="bi bi-eye-slash reg" id="togglePass"></i>
                 

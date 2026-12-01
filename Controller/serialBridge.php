@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 require_once "../Config/connDB.php";
 $bridge = "http://127.0.0.1:8765";

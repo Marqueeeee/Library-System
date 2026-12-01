@@ -45,7 +45,7 @@
 
             <div class="input-group mb-5">
                 <span class="span input-group-text "><i class="bi bi-lock"></i></span>
-                <input type="password" name="pass" id="pass" class="form-control" placeholder="Password" minlength="8" maxlength="20" pattern="[A-Za-z0-9]{8,20}" required>
+                <input type="password" name="pass" id="pass" class="form-control" placeholder="Password" minlength="8" maxlength="20" required>
 
                 <i class="bi bi-eye-slash log" id="togglePass"></i>
             </div>

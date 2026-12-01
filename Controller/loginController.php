@@ -32,6 +32,10 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
                         header("Location: ../View/superAdmin.php");
                         $_SESSION['accountType'] = $row['accountType'];
                         break;
+                    case "NFC":
+                        header("Location: ../View/nfc_demo.php");
+                        $_SESSION['accountType'] = $row['accountType'];
+                        break;
                 }
 
             } else {
