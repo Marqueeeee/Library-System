@@ -298,6 +298,9 @@
     function showBooks($conn, $type)
     {
         try {
+            $escape = static function ($value) {
+                return htmlspecialchars((string) ($value ?? ""), ENT_QUOTES, "UTF-8");
+            };
             $sql = "SELECT AccessionNo, CallNo, Title, Author, Copyright, Publisher, Remarks FROM tblbooks";
             // Execute the SQL query
             $result = $conn->query($sql);
@@ -360,6 +363,17 @@
                     echo "<input type='hidden' name='remarks' value='" . htmlspecialchars($row['Remarks']) . "'>";
                     echo "<button type='submit'><i class='bi bi-pencil-square'></i></button>";
                     echo "</form>";
+
+                    echo '<input id="AccessionNo" type="hidden" value="'
+                        . $escape($row["AccessionNo"]) . '">';
+                    echo "<button type='button'
+                        class='btn btn-outline-primary btn-sm write-book-tag'
+                        data-accession-no='" . $escape($row["AccessionNo"]) . "'>
+                        Write book tag
+                    </button>";
+                    echo "<i class='bi bi-nfc'></i>";
+                    echo "</button>";
+
                     if ($type == "Admin") {
                         echo "<button onclick='confirmDelete(" . $row['AccessionNo'] . ",2 )'><i class='bi bi-trash3-fill'></i></button>";
                     }
