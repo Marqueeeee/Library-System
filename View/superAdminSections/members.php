@@ -5,7 +5,7 @@
                     <div class="section-heading">
                         <div class="icon-box">
                             <i class="bi bi-people-fill"></i>
-                            <span>Members Section</span>
+                            <span>Registered Members Section</span>
                         </div>
                     </div>
 

@@ -5,7 +5,7 @@
         <div class="section-heading">
             <div class="icon-box">
                 <i class="bi bi-bag-plus-fill"></i>
-                <span>Borrowing/Returns Section</span>
+                <span>Borrowing Section</span>
             </div>
         </div>
 
@@ -16,7 +16,7 @@
                     placeholder="Search borrower, date, status, ..."
                     oninput="filterTable('borrowingBooks', this.value)">
                 <a href="addBorrow.php">
-                    <button class="btn btn-success btn-md me-2" onclick="toggleForm('memberForm')"><i
+                    <button class="btn btn-warning btn-md me-2" onclick="toggleForm('memberForm')"><i
                             class="bi bi-bag-plus me-1"></i> Borrow a Book</button>
                 </a>
                 <!-- <a href="addReturn.php">
@@ -62,21 +62,6 @@
             </ul>
         </nav>
 
-        <div class="table-responsive">
-            <table class="table lms-table table-striped" id="returnedTable">
-                <?php showReturned($conn); ?>
-            </table>
-        </div>
-
-        <nav class="page-separator">
-            <ul class="pagination">
-                <li class="page-item"><a href="#" class="page-link">Prev</a></li>
-                <li class="page-item active"><a class="page-link" href="#">1</a></li>
-                <li class="page-item"><a class="page-link" href="#" aria-current="page">2</a></li>
-                <li class="page-item"><a class="page-link" href="#">3</a></li>
-                <li class="page-item"><a class="page-link" href="#">Next</a></li>
-            </ul>
-        </nav>
         
     </div>
 </div>

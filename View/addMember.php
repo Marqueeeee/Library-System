@@ -31,13 +31,13 @@
                 <div class="card-body">
                     <div class="card-title">
                         <div class="icon-box">
-                            <i class="bi bi-people-fill me-4"></i>
+                            <i class="bi bi-people-fill me-2 pb-2"></i>
                             <h4>Create Account</h4>
                         </div>
                     </div>
 
                     <!-- Role selection appears before the member fields -->
-                    <div class="form-field fieldset" style="margin-bottom: 1.5rem;">
+                    <div class="form-field fieldset" style="margin-bottom: 1rem;">
                         <h6>Select role <span class="req">*</span></h6>
                         <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
                             <label>
@@ -62,6 +62,14 @@
                                 <option value="senior-high">Senior High School</option>
                                 <option value="college">College</option>
                             </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="studentId" class="form-label">
+                                Student ID <span class="req">*</span>
+                            </label>
+                            <input type="text" name="accountID" id="studentId" class="form-control"
+                                placeholder="202******" required>
                         </div>
 
                         <div class="form-field">
@@ -116,13 +124,6 @@
                                 placeholder="09123456789" autocomplete="tel" required>
                         </div>
 
-                        <div class="form-field">
-                            <label for="studentId" class="form-label">
-                                Student ID <span class="req">*</span>
-                            </label>
-                            <input type="text" name="accountID" id="studentId" class="form-control"
-                                placeholder="Student ID" required>
-                        </div>
                     </div>
 
                     <div id="staffFields" hidden>

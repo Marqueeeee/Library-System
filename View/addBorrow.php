@@ -36,25 +36,30 @@
                 <div class="card-body">
                     <div class="card-title">
                         <div class="icon-box">
-                            <i class="bi bi-bag-plus me-4 "></i>
-                            <h4>Borrow Library Book</h4>
+                            <i class="bi bi-bag-plus-fill me-4 pb-2"></i>
+                            <h4>Borrow a Book</h4>
                         </div>
                     </div>
 
                     <div class="card-subtitle"></div>
                     <div class="card-text"></div>
 
-
-                    <div class="form-field">
-                        <label for="membershipID" class="form-label">Membership ID *</label>
-                        <input type="text" name="membershipID" id="membershipID" class="form-control"
-                            placeholder="Membership ID" required>
+                    <div class="form-field mt-5">
+                        <label for="accessionNo" class="form-label">Accession No. <span class="req">*</span></label>
+                        <input type="text" name="accessionNo" id="accessionNo" class="form-control"
+                            placeholder="Accession No." required>
                     </div>
 
                     <div class="form-field">
-                        <label for="accessionNo" class="form-label">Accession No. *</label>
-                        <input type="text" name="accessionNo" id="accessionNo" class="form-control"
-                            placeholder="Accession No." required>
+                        <label for="Author" class="form-label">Book Title <span class="req">*</span></label>
+                        <input type="text" name="author" id="author" class="form-control" placeholder="Atomic Habits" required>
+                    </div>
+
+
+                    <div class="form-field">
+                        <label for="membershipID" class="form-label">Student ID <span class="req">*</span></label>
+                        <input type="text" name="membershipID" id="membershipID" class="form-control"
+                            placeholder="202******" required>
                     </div>
 
 

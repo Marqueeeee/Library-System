@@ -109,21 +109,21 @@
 
             <p class="sidebar-section-category">Book Activities</p>
 
-            <button class="nav-link nav-item-lms" data-section="explore" onclick="showSection(this);">
+            <!-- <button class="nav-link nav-item-lms" data-section="explore" onclick="showSection(this);">
                 <span class="icon"><i class="bi bi-search"></i></span>
                 <span class="description">Explore Books</span> <span class="right-align"> > </span>
-            </button>
+            </button> -->
 
             
 
             <button class="nav-link nav-item-lms" data-section="borrowing" onclick="showSection(this);">
                 <span class="icon"><i class="bi bi-bag-plus"></i></span>
-                <span class="description">Borrowing </span> <span class="right-align"> > </span>
+                <span class="description">Borrowing Books</span> <span class="right-align"> > </span>
             </button>
 
             <button class="nav-link nav-item-lms" data-section="returned" onclick="showSection(this);">
                 <span class="icon"><i class="bi bi-book-half"></i></span>
-                <span class="description">Returned</span> <span class="right-align"> > </span>
+                <span class="description">Returned Books</span> <span class="right-align"> > </span>
             </button>
 
             
@@ -134,20 +134,20 @@
 
             <p class="sidebar-section-category"></p>
 
-            <button class="nav-link nav-item-lms" data-section="notifications" onclick="showSection(this);">
+            <!-- <button class="nav-link nav-item-lms" data-section="notifications" onclick="showSection(this);">
                 <span class="icon"><i class="bi bi-bell"></i></i></span>
                 <span class="description">Notifications</span> <span class="right-align"> > </span>
-            </button>
+            </button> -->
 
             <button class="nav-link nav-item-lms" data-section="faqs" onclick="showSection(this);">
                 <span class="icon"><i class="bi bi-question-circle"></i></span>
                 <span class="description">FAQs</span> <span class="right-align"> > </span>
             </button>
 
-            <button class="nav-link nav-item-lms" data-section="settings" onclick="showSection(this);">
+            <!-- <button class="nav-link nav-item-lms" data-section="settings" onclick="showSection(this);">
                 <span class="icon"><i class="bi bi-gear"></i></i></span>
                 <span class="description">Settings</span> <span class="right-align"> > </span>
-            </button>
+            </button> -->
 
             
         </nav>
@@ -194,28 +194,23 @@
                     <span class="description">Dashboard</span> <span class="right-align"> > </span>
                 </button>
 
-                <button class="nav-link nav-item-lms" data-section="explore"
-                    onclick="showSection(this); closeOffcanvas();">
-                    <span class="icon"><i class="bi bi-search"></i></span>
-                    <span class="description">Explore Books</span> <span class="right-align"> > </span>
-                </button>
 
                 <button class="nav-link nav-item-lms" data-section="borrowing"
                     onclick="showSection(this); closeOffcanvas();">
                     <span class="icon"><i class="bi bi-bag-plus"></i></span>
-                    <span class="description">Borrowing Books</span> <span class="right-align"> > </span>
+                    <span class="description">Borrowing</span> <span class="right-align"> > </span>
                 </button>
 
                 <button class="nav-link nav-item-lms" data-section="returned"
                     onclick="showSection(this); closeOffcanvas();">
                     <span class="icon"><i class="bi bi-book-half"></i></span>
-                    <span class="description">Read Books</span> <span class="right-align"> > </span>
-                </button> -->
+                    <span class="description">Returning</span> <span class="right-align"> > </span>
+                </button> 
 
                 <button class="nav-link nav-item-lms" data-section="penalty"
                     onclick="showSection(this); closeOffcanvas();">
                     <span class="icon"><i class="bi bi-pen"></i></span>
-                    <span class="description">Return History</span> <span class="right-align"> > </span>
+                    <span class="description">History</span> <span class="right-align"> > </span>
                 </button>
 
                 <button class="nav-link nav-item-lms" data-section="faqs"
@@ -263,7 +258,7 @@
                                 <i class="bi bi-stack stat-icon"></i>
                                 <div>
                                     <?php countBooks($conn); ?>
-                                    <div class="stat-label">Read Books</div>
+                                    <div class="stat-label">Total Borrowed Books</div>
                                 </div>
                             </div>
                         </div>
@@ -272,7 +267,7 @@
                                 <i class="bi bi-book-half stat-icon"></i>
                                 <div>
                                     <?php countBorrowedBooksStud($conn); ?>
-                                    <div class="stat-label">Borrowing</div>
+                                    <div class="stat-label">Borrowing Books</div>
                                 </div>
                             </div>
                         </div>
@@ -282,7 +277,7 @@
                                 <i class="bi bi-subtract stat-icon"></i>
                                 <div>
                                     <?php countReturnedBooksStud($conn); ?>
-                                    <div class="stat-label">Returned</div>
+                                    <div class="stat-label">Returning Books</div>
                                 </div>
                             </div>
                         </div>
@@ -292,13 +287,13 @@
                                 <i class="bi bi-pen-fill stat-icon"></i>
                                 <div>
                                     <?php countBorrowedBooks($conn); ?>
-                                    <div class="stat-label">Penalty</div>
+                                    <div class="stat-label">Late Returned Books</div>
                                 </div>
                             </div>
                     </div>
                 </div>
 
-                <div class="toolbar mt-3">
+                <!-- <div class="toolbar mt-3">
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-search"></i></span>
                             <input type="text" name="member-search" id="member-search" class="form-control"
@@ -461,7 +456,7 @@
                                 </div>
                         </div>
                     </div>
-                </div>
+                </div> -->
 
 
 
@@ -1130,11 +1125,11 @@
                 <div class="section-heading">
                     <div class="icon-box">
                         <i class="bi bi-file-text-fill"></i>
-                        <span>Borrow/Return History</span>
+                        <span>Transaction History</span>
                     </div>
                 </div>
 
-                <div class="toolbar">
+                <div class="toolbar mb-3">
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-search"></i></span>
                             <input type="text" name="member-search" id="member-search" class="form-control"
@@ -1165,21 +1160,22 @@
                     </div>
                 </div>
 
-                <div class="toolbar">
+                <!-- <div class="toolbar">
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-search"></i></span>
                             <input type="text" name="member-search" id="member-search" class="form-control"
                             placeholder="Search borrower, date, status, ..." oninput="filterTable('borrowingBooks', this.value)">
                             
                         </div>
-                </div>
+                </div> -->
+
 
 
                 <div class="row row-cols-1 row-cols-md-2 g-3 flex-wrap">
 
 
-                    <div class="accordion mb-4" id="accordionExample2">
-                        <h5 class="accordion-title ms-3 mb-3 fw-bold">Borrowing Details</h5>
+                    <div class="accordion" id="accordionExample3">
+                        <h5 class="accordion-title ms-3 mb-3 fw-bold">Borrowing and Returning Book Details</h5>
 
                         <div class="accordion-item">
                             <h2 class="accordion-header">
@@ -1192,9 +1188,7 @@
                             <div id="collapseFour" class="accordion-collapse collapse"
                                 data-bs-parent="#accordionExample2">
                                 <div class="accordion-body">
-                                    <strong>Register first to have access to the library.</strong> Once you are registered, 
-                                    you can now borrow anybook available in the library by scanning the NFC tag attached to the book and your student ID.
-
+                                    <strong>Find and scan NFC attached on the book and student ID. </strong> To borrow a book, you have to find the book you want to borrow and scan the NFC attached on the book and your student ID. The system will check if the book is available for borrowing. If it is available, you can borrow it for 3 days - starting the day you borrowed the book.
                                 </div>
                             </div>
                         </div>
@@ -1202,12 +1196,12 @@
                         <div class="accordion-item">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#collapseFour" aria-expanded="false"
-                                    aria-controls="collapseFour">
+                                    data-bs-target="#collapse20" aria-expanded="false"
+                                    aria-controls="collapse20">
                                     How long can I borrow a book?
                                 </button>
                             </h2>
-                            <div id="collapseFour" class="accordion-collapse collapse"
+                            <div id="collapse20" class="accordion-collapse collapse"
                                 data-bs-parent="#accordionExample2">
                                 <div class="accordion-body">
                                     <strong>Can borrow for 3 days max.</strong> To borrow a book, you have to show
@@ -1253,9 +1247,122 @@
                                 </div>
                             </div>
                         </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseSeven" aria-expanded="false"
+                                    aria-controls="collapseSeven">
+                                    What will happen after the book was returned?
+                                </button>
+                            </h2>
+                            <div id="collapseSeven" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionExample3">
+                                <div class="accordion-body">
+                                    <strong>System update.</strong> After the book was returned, the system will
+                                    update the book's availability status and notify the member that the book is now
+                                    available for borrowing.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseEight" aria-expanded="false"
+                                    aria-controls="collapseEight">
+                                    How many books can I borrow at a time?
+                                </button>
+                            </h2>
+                            <div id="collapseEight" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionExample3">
+                                <div class="accordion-body">
+                                    <strong>Max of 3, 4 for necessary cases.</strong> You can borrow up to 4 books
+                                    at a time. If you want to borrow more than 4 books, you have to return the
+                                    borrowed books first before borrowing more books.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseNine" aria-expanded="false"
+                                    aria-controls="collapseNine">
+                                    How does the penalty fee work?
+                                </button>
+                            </h2>
+                            <div id="collapseNine" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionExample3">
+                                <div class="accordion-body">
+                                    <strong>Penalty fee structure.</strong> The penalty fee is charged for each day
+                                    the book is overdue. The fee is 10.00 per day.
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="accordion mb-4" id="accordionExample">
+                    <div class="accordion" id="accordionExample4">
+                        <h5 class="accordion-title ms-3 mb-3 fw-bold">About NFC Technology</h5>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapse1" aria-expanded="false" aria-controls="collapseTen">
+                                    What is NFC Technology??
+                                </button>
+                            </h2>
+                            <div id="collapse1" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionExample4">
+                                <div class="accordion-body">
+                                    <strong>Near Field Communication (NFC) Technology.</strong> It is a short-range wireless communication technology that allows devices to communicate with each other when they are brought into close proximity.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapse2" aria-expanded="false"
+                                    aria-controls="collapseEleven">
+                                    How does NFC Technology work in the library system?
+                                </button>
+                            </h2>
+                            <div id="collapse2" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionExample4">
+                                <div class="accordion-body">
+                                    <strong>Works to streamline borrowing and returning processes.</strong> In the library system, NFC technology is used to facilitate quick and easy check-ins and check-outs of books. When a book is checked out, the NFC tag on the book is read by an NFC reader, which updates the book's status in the system.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapse3" aria-expanded="false"
+                                    aria-controls="collapse3">
+                                    Are NFC tags water resistant?
+                                </button>
+                            </h2>
+                            <div id="collapse3" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionExample4">
+                                <div class="accordion-body">
+                                    <strong>NFC tags are not totally water resistant.</strong> However, they are designed to be durable and withstand normal use.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapse3" aria-expanded="false"
+                                    aria-controls="collapse3">
+                                    How are NFC tags attached to books?
+                                </button>
+                            </h2>
+                            <div id="collapse3" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionExample4">
+                                <div class="accordion-body">
+                                    <strong>NFC tags are typically attached to books using a adhesive backing.</strong> This allows them to be easily removed and repositioned if needed.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion mt-5" id="accordionExample">
                         <h5 class="accordion-title ms-3 mb-3 fw-bold">About Library System</h5>
 
                         <div class="accordion-item">
@@ -1309,75 +1416,34 @@
                             </div>
                         </div>
                     </div>
-
-                    <div class="accordion mb-4" id="accordionExample3">
-                        <h5 class="accordion-title ms-3 mb-3 fw-bold">Book Management</h5>
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#collapseSeven" aria-expanded="false"
-                                    aria-controls="collapseSeven">
-                                    What will happen after the book was returned?
-                                </button>
-                            </h2>
-                            <div id="collapseSeven" class="accordion-collapse collapse"
-                                data-bs-parent="#accordionExample3">
-                                <div class="accordion-body">
-                                    <strong>System update.</strong> After the book was returned, the system will
-                                    update the book's availability status and notify the member that the book is now
-                                    available for borrowing.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#collapseEight" aria-expanded="false"
-                                    aria-controls="collapseEight">
-                                    How many books can I borrow at a time?
-                                </button>
-                            </h2>
-                            <div id="collapseEight" class="accordion-collapse collapse"
-                                data-bs-parent="#accordionExample3">
-                                <div class="accordion-body">
-                                    <strong>Max of 3, 4 for necessary cases.</strong> You can borrow up to 4 books
-                                    at a time. If you want to borrow more than 4 books, you have to return the
-                                    borrowed books first before borrowing more books.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                    data-bs-target="#collapseNine" aria-expanded="false"
-                                    aria-controls="collapseNine">
-                                    How does the penalty fee work?
-                                </button>
-                            </h2>
-                            <div id="collapseNine" class="accordion-collapse collapse"
-                                data-bs-parent="#accordionExample3">
-                                <div class="accordion-body">
-                                    <strong>Penalty fee structure.</strong> The penalty fee is charged for each day
-                                    the book is overdue. The fee is 10.00 per day.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="accordion mb-4" id="accordionExample4">
+                    
+                    <div class="accordion mt-5" id="accordionExample4">
                         <h5 class="accordion-title ms-3 mb-3 fw-bold">Technical Support</h5>
                         <div class="accordion-item">
                             <h2 class="accordion-header">
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseTen" aria-expanded="false" aria-controls="collapseTen">
-                                    How will AI chatbot help me?
+                                    What will happen when I lost the NFC tag attached to my student ID?
                                 </button>
                             </h2>
                             <div id="collapseTen" class="accordion-collapse collapse"
                                 data-bs-parent="#accordionExample4">
                                 <div class="accordion-body">
-                                    <strong>AI assistance.</strong> The AI chatbot can help you find books - based
-                                    on your preferences.
+                                    <strong>Report and ask for a replacement.</strong> If you lose the NFC tag attached to your student ID, you will need to contact the library staff to report the loss and request a replacement and pay the cost of NFC tag.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapse30" aria-expanded="false" aria-controls="collapseTen">
+                                    What if the NFC tag is damaged?
+                                </button>
+                            </h2>
+                            <div id="collapse30" class="accordion-collapse collapse"
+                                data-bs-parent="#accordionExample4">
+                                <div class="accordion-body">
+                                    <strong>Report and ask for a replacement.</strong> If NFC tag is damaged, you will need to contact the library staff to report the damage and request a replacement and pay the cost of NFC tag.
                                 </div>
                             </div>
                         </div>
@@ -1386,16 +1452,13 @@
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseEleven" aria-expanded="false"
                                     aria-controls="collapseEleven">
-                                    Can I check the books available in the library wherever I am?
+                                    How are you able to borrow when the library system is unavailable?
                                 </button>
                             </h2>
                             <div id="collapseEleven" class="accordion-collapse collapse"
                                 data-bs-parent="#accordionExample4">
                                 <div class="accordion-body">
-                                    <strong>Availability.</strong> Absolutely! You can check the books available in
-                                    the library wherever you are - as long as you have an internet connection.
-                                    You can check the books available in the library through the system's website or
-                                    browse book recommendations through the AI chatbot.
+                                    <strong>Manual process.</strong> If the library system is unavailable, you can still borrow books by following the manual borrowing process. You will need to fill out a borrowing form with your details and the book information, and the librarian will assist you in completing the transaction.
                                 </div>
                             </div>
                         </div>
@@ -1404,7 +1467,7 @@
                                 <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
                                     data-bs-target="#collapseTwelve" aria-expanded="false"
                                     aria-controls="collapseTwelve">
-                                    Contacts for damaged/lost books.
+                                    Who can be contacted for technical support if there are issues with the library system?
                                 </button>
                             </h2>
                             <div id="collapseTwelve" class="accordion-collapse collapse"
@@ -1419,6 +1482,16 @@
                             </div>
                         </div>
                     </div>
+                    
+
+                  
+
+
+
+
+                    
+
+                    
                 </div>
 
 
@@ -1450,29 +1523,6 @@
             </div>
         </div>
 
-
-        <!-- ============== DELETE CONFIRMATION ============== -->
-        <div class="modal fade" id="delModal" tabindex="-1">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header" style="background-color: rgba(226, 11, 11, 0.952);">
-                        <i class="bi bi-exclamation-diamond-fill  bi-exclamation-diamond-lg me-2"></i>
-                        <h3 style="color: white;">Delete</h3>
-                        <button class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body" id="deleteConfirmation">Are you sure you want to delete it?</div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-
-                        <form action="../Controller/deleteEntry.php" method="post">
-                            <button type="submit" class="btn btn-primary">Yes</button>
-                            <input type="hidden" name="deleteID" id="deleteID">
-                            <input type="hidden" name="tableID" id="tableID">
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
 
         <script src="script.js"></script>
 

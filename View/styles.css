@@ -486,11 +486,13 @@ margin: 2rem 0;
 
 .sidebar-user .label-active:nth-of-type(1) {
     font-weight: 600;
+    font-size: 14px;
     
 }
 
 .sidebar-user .label-active:nth-of-type(2) {
-    letter-spacing: -0.5px;
+    font-size: 12px;
+    font-weight: 400;
 }
 
 .sidebar-user .label-active {
@@ -534,6 +536,10 @@ margin: 2rem 0;
 
 }
 
+.nav-link.nav-item-lms .icon {
+    font-size: 1.5rem;
+}
+
 .sidebar .nav-link:hover {
     background-color: var(--text-color--);
     color: var(--main-color--);
@@ -541,6 +547,7 @@ margin: 2rem 0;
 
 .sidebar .description {
     font-size: 1rem;
+    font-weight: 500;
 }
 
 .sidebar-footer {
@@ -661,6 +668,19 @@ margin: 2rem 0;
 
 /* Dashboard */
 
+.row.card-stat {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: nowrap;
+}
+
+.row.card-stat .col-sm-2 {
+    flex: 1;
+    max-width: 20%;
+    padding: 0 8px;
+}
+
+
 .stat-card {
     display: flex;
     height: 15vh;
@@ -688,13 +708,17 @@ margin: 2rem 0;
     font-size: 40px;
     font-weight: 700;
     line-height: 1;
+    text-align: right;
+    margin-bottom: 12px;
+
 }
 
 .stat-card .stat-label {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 500;
-    margin-top: 0.8rem;
+    line-height: 1.2;
     opacity: 9;
+    text-align: right;
 }
 
 .stat-card .stat-icon {
@@ -824,7 +848,6 @@ margin: 2rem 0;
     padding: 1rem 0.8rem;
     
     
-    
 }
 
 .btn-success {
@@ -836,19 +859,47 @@ margin: 2rem 0;
     font-size: 11px;
     border-radius: 10px;
     font-weight: 600;
-    padding: 0.2rem 0.5rem;
+    padding: 4px 8px;
 }
-
-.badge-borrowed {
-    background-color: rgba(255, 166, 0, 0.199);
-    color: orange;
-}
-
 
 .badge-available {
     background-color: rgba(0, 128, 0, 0.205);
-    color: var(--green-dark);
+    color: var(--actual-main-color--);
 }
+
+.badge-borrowed {
+    background-color: rgba(231, 155, 13, 0.26);
+    color: orange;
+}
+
+.badge-missing {
+    background-color: rgba(255, 0, 0, 0.192);
+    color: rgba(255, 0, 0, 0.747);
+    border-radius: 20px;
+
+}
+
+.badge-discarded {
+    background-color: rgba(5, 5, 5, 0.452);
+    color: rgb(2, 2, 2);
+}
+
+
+.badge-to-carbag {
+    background-color: rgba(0, 60, 255, 0.192);
+    color: rgba(0, 17, 255, 0.747);
+    border-radius: 20px;
+
+}
+
+.badge-damaged {
+    background-color: rgba(225, 0, 255, 0.192);
+    color: rgba(225, 0, 255, 0.747);
+    border-radius: 20px;
+
+}
+
+
 
 .badge-returned {
     background-color: var(--green--);
@@ -857,12 +908,6 @@ margin: 2rem 0;
 
 }
 
-.badge-overdue {
-    background-color: rgba(255, 0, 0, 0.192);
-    color: rgba(255, 0, 0, 0.747);
-    border-radius: 20px;
-
-}
 
 .badge-pending {
     background-color: rgba(73, 72, 72, 0.192);
