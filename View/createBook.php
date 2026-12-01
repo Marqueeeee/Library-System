@@ -29,8 +29,8 @@
                 <div class="card-body">
                     <div class="card-title">
                         <div class="icon-box">
-                            <i class="bi bi-book-half me-4 "></i>
-                            <h4>Add Library Book</h4>
+                            <i class="bi bi-book-half me-4 pb-2"></i>
+                            <h4>Add Book</h4>
                         </div>
                     </div>
 
@@ -39,29 +39,29 @@
 
 
                     <div class="form-field">
-                        <label for="callNo" class="form-label">Call Number *</label>
+                        <label for="callNo" class="form-label">Call Number <span class="req">*</span></label>
                         <input type="text" name="callNo" id="callNo" class="form-control" placeholder="Call Number" required>
                     </div>
 
                     <div class="form-field">
-                        <label for="Title" class="form-label">Book Title *</label>
+                        <label for="Title" class="form-label">Book Title <span class="req">*</span></label>
                         <input type="text" name="title" id="title" class="form-control" placeholder="Title" required>
                     </div>
 
 
                     <div class="form-field">
-                        <label for="Author" class="form-label">Author *</label>
+                        <label for="Author" class="form-label">Author <span class="req">*</span></label>
                         <input type="text" name="author" id="author" class="form-control" placeholder="Author" required>
                     </div>
 
                     <div class="form-field">
-                        <label for="Copyright" class="form-label">Copyright *</label>
+                        <label for="Copyright" class="form-label">Copyright <span class="req">*</span></label>
                         <input type="text" name="copyright" id="copyright" class="form-control" placeholder="Copyright"
                             required>
                     </div>
 
                     <div class="form-field">
-                        <label for="Publisher" class="form-label">Publisher *</label>
+                        <label for="Publisher" class="form-label">Publisher <span class="req">*</span></label>
                         <input type="text" name="publisher" id="publisher" class="form-control" placeholder="Publisher"
                             required>
                     </div>
@@ -70,7 +70,7 @@
                     <div class="addBook">
                         <!-- <i class="bi bi-plus-circle me-3"></i>
                     <label for="quantity">10</label> -->
-                        <button class="btn btn-md" type="submit"><i class="bi bi-plus-lg me-2"></i> Add new
+                        <button class="btn btn-md" type="submit"><i class="bi bi-plus-lg me-2"></i> Add a
                             book</button>
                     </div>
 

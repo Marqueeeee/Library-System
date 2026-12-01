@@ -95,7 +95,7 @@ if ($currentUserId === null || $currentAccount != "Admin") {
 
             <?php
             // Each section is its own file. Add/remove/reorder lines here.
-            $sections = ['dashboard','members','faculty','books','borrowed','deleted','activity','reports'];
+            $sections = ['dashboard','members','faculty','books','borrowed','return','activity','reports'];
             foreach ($sections as $s) {
                 require __DIR__ . "/superAdminsections/{$s}.php";
             }

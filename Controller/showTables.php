@@ -326,13 +326,13 @@
                             echo '<td><span class="badge-status badge-borrowed">Borrowed</span></td>';
                             break;
                         case "Discarded": //black??
-                            echo '<td><span class="badge-status badge-borrowed">Discarded</span></td>';
+                            echo '<td><span class="badge-status badge-discarded">Discarded</span></td>';
                             break;
                         case "To Carbag": //blue
-                            echo '<td><span class="badge-status badge-borrowed">To Carbag</span></td>';
+                            echo '<td><span class="badge-status badge-to-carbag">To Carbag</span></td>';
                             break;
                         case "Missing": //red
-                            echo '<td><span class="badge-status badge-borrowed">Missing</span></td>';
+                            echo '<td><span class="badge-status badge-missing">Missing</span></td>';
                             break;
                     }
                     echo "<td>";
@@ -426,9 +426,9 @@
                 echo "<td>" . $escape($row["DueDate"]) . "</td>";
 
                 if ($row["OverdueStatus"] === "Overdue") {
-                    echo '<td><span class="badge bg-danger">Overdue</span></td>';
+                    echo '<td><span class="badge bg-danger p-2">Overdue</span></td>';
                 } else {
-                    echo '<td><span class="badge bg-success">Not overdue</span></td>';
+                    echo '<td><span class="badge bg-success p-2">Not overdue</span></td>';
                 }
 
                 echo "<td>";

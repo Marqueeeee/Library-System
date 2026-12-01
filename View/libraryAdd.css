@@ -5,19 +5,21 @@
     --submain-color--: #74C476;
     --alt-submain-color--: #BAE4B3;
     --text-color--: #EDF8E9;
-
     --font-family-inter: 'Inter', sans-serif;
     --font-family-poppins: 'Poppins', sans-serif;
-
     --alt-text-color: rgba(0, 0, 0, 0.822);
 }
+ 
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: var(--font-family-poppins);
+    
 }
+
+
 
 body{
     
@@ -29,13 +31,18 @@ body{
 .container {
     display: flex;
     max-width: 600px;
+    height: 60dvh;
     background-color: var(--text-color--);
     border-radius: 8px;
-    padding: 1rem 2rem;
-    position:absolute;
+    padding: 0.2rem 2rem;
+    position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -55%);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-color--) var(--main-color--);
+
 
 }
 
@@ -47,7 +54,6 @@ body{
 .header {
     display: flex;
     color: var(--main-color--);
-    margin-bottom: 0.5rem;
     
 }
 
@@ -91,6 +97,8 @@ form .bi-x-lg:hover {
     display: flex;
     margin-bottom: 1rem;
     color: var(--main-color--);
+    justify-content: center;
+    align-items: center;
     
 }
 
@@ -110,12 +118,12 @@ form .bi-x-lg:hover {
 
 .icon-box i {
     font-size: 1.5rem;
+    
 }
 .icon-box h4 {
     
     font-size: 1.5rem;
     font-weight: 700;
-    margin-top: 1rem;
     
     
 }

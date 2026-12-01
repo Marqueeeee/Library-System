@@ -17,7 +17,7 @@
                             placeholder="Search title, author, publisher, ..." oninput="filterTable('booksTable', this.value)">
                             <a href="createBook.php">
                                 <button class="btn btn-success btn-md " onclick="toggleForm('memberForm')"><i
-                                class="bi bi-plus-lg me-1"></i> Add new Book</button>
+                                class="bi bi-plus-lg me-1"></i> Add a Book</button>
                             </a>
                             <button class="btn btn-dark btn-md dl-file rounded-3" onclick="toggleForm('memberForm')"><i class="bi bi-download me-1"></i> Download</button>
 

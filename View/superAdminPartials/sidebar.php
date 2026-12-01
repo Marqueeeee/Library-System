@@ -36,7 +36,7 @@
 
             <button class="nav-link nav-item-lms" data-section="faculty" onclick="showSection(this);">
                 <span class="icon"><i class="bi bi-person-badge"></i></span>
-                <span class="description">Library Staff</span> <span class="right-align"> > </span>
+                <span class="description">Staff Members</span> <span class="right-align"> > </span>
             </button>
 
             <p class="sidebar-section-category">Book Management</p>
@@ -47,16 +47,17 @@
             </button>
 
             <button class="nav-link nav-item-lms" data-section="borrowed" onclick="showSection(this);">
-                <span class="icon"> <i class="bi bi-bag"></i></span>
-                <span class="description">Borrow/Return</span> <span class="right-align"> > </span>
+                <span class="icon"> <i class="bi bi-bag-plus"></i></span>
+                <span class="description">Borrowing Books</span> <span class="right-align"> > </span>
+            </button>
+
+
+            <button class="nav-link nav-item-lms" data-section="return" onclick="showSection(this);">
+                <span class="icon"><i class="bi bi-arrow-return-left"></i></span>
+                <span class="description">Return Books</span> <span class="right-align"> > </span>
             </button>
             
             <p class="sidebar-section-category">Library Activities</p>
-            
-            <button class="nav-link nav-item-lms" data-section="deleted" onclick="showSection(this);">
-                <span class="icon"><i class="bi bi-trash3"></i></span>
-                <span class="description">Deleted Recently</span> <span class="right-align"> > </span>
-            </button>
 
             <button class="nav-link nav-item-lms" data-section="activity" onclick="showSection(this);">
                 <span class="icon"><i class="bi bi-file-text"></i></span>
@@ -68,7 +69,7 @@
                 <span class="description">Reports</span> <span class="right-align"> > </span>
             </button>
 
-            <p class="sidebar-section-category"></p>
+            <!-- <p class="sidebar-section-category"></p>
 
             <button class="nav-link nav-item-lms" data-section="notifications" onclick="showSection(this);">
                     <span class="icon"><i class="bi bi-bell"></i></i></span>
@@ -78,7 +79,7 @@
             <button class="nav-link nav-item-lms" data-section="settings" onclick="showSection(this);">
                 <span class="icon"><i class="bi bi-gear"></i></i></span>
                 <span class="description">Settings</span> <span class="right-align"> > </span>
-            </button>
+            </button> -->
 
 
 
