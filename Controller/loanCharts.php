@@ -20,7 +20,7 @@ function renderLoanCharts(PDO $conn, int $days = 7): void
 
         $countsByDate = [];
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $countsByDate[$row['BorrowDate']] = (int)$row['LoanCount'];
+            $countsByDate[$row['BorrowDate']] = (int) $row['LoanCount'];
         }
 
         $dates = [];
@@ -58,13 +58,13 @@ function renderLoanCharts(PDO $conn, int $days = 7): void
         $top = 20;
         $bottom = 220;
         $maxValue = max(1, ...$counts);
-        $axisMax = (int)(ceil($maxValue / 5) * 5);
+        $axisMax = (int) (ceil($maxValue / 5) * 5);
         $axisMax = max(5, $axisMax);
 
         // Grid and y-axis labels
         for ($i = 0; $i <= 5; $i++) {
             $y = $bottom - ($i * ($bottom - $top) / 5);
-            $label = (int)round($axisMax * $i / 5);
+            $label = (int) round($axisMax * $i / 5);
 
             echo '<line class="grid-line" x1="' . $left . '" y1="' . $y
                 . '" x2="' . $right . '" y2="' . $y . '"></line>';
@@ -131,14 +131,14 @@ function renderLoanCharts(PDO $conn, int $days = 7): void
             echo '<p>No loan records found.</p>';
         } else {
             $maxLevelCount = max(array_map(
-                static fn($row) => (int)$row['LoanCount'],
+                static fn($row) => (int) $row['LoanCount'],
                 $levels
             ));
             $maxLevelCount = max(1, $maxLevelCount);
 
             foreach ($levels as $row) {
-                $level = (string)$row['StudyLevel'];
-                $count = (int)$row['LoanCount'];
+                $level = (string) $row['StudyLevel'];
+                $count = (int) $row['LoanCount'];
                 $height = max(2, ($count / $maxLevelCount) * 100);
 
                 echo '<div class="bar-col">';
@@ -159,4 +159,106 @@ function renderLoanCharts(PDO $conn, int $days = 7): void
         echo '<p>Could not load borrowing charts.</p>';
     }
 }
+
+function renderLibraryMonitoring(PDO $conn): void
+{
+    try {
+        $monitoringSql = "SELECT
+                    b.Title AS BookTitle,
+                    CONCAT_WS(' ', m.FirstName, m.LastName) AS MemberName,
+                    l.DateBorrowed,
+                    l.DueDate,
+                    l.DateReturned,
+                    l.Status,
+                    0 AS Fine
+                  FROM tblBookLoans AS l
+                  INNER JOIN tblBooks AS b ON b.AccessionNo = l.AccessionNo
+                  INNER JOIN tblMembers AS m ON m.memberID = l.MembershipID
+                  WHERE l.DateReturned IS NULL
+                  ORDER BY l.DueDate ASC LIMIT 4";
+
+        $monitoringRows = $conn->query($monitoringSql)->fetchAll(PDO::FETCH_ASSOC);
+
+        $activitySql = "SELECT
+                  b.Title AS BookTitle,
+                  CONCAT_WS(' ', m.FirstName, m.LastName) AS MemberName,
+                  l.DateBorrowed,
+                  l.DueDate,
+                  l.DateReturned,
+                  l.Status,
+                  CASE
+                      WHEN l.DateReturned IS NOT NULL
+                      THEN GREATEST(DATEDIFF(l.DateReturned, l.DueDate), 0) * 10
+                      ELSE 0
+                  END AS Fine
+                FROM tblBookLoans AS l
+                INNER JOIN tblBooks AS b ON b.AccessionNo = l.AccessionNo
+                INNER JOIN tblMembers AS m ON m.memberID = l.MembershipID
+                ORDER BY l.DateBorrowed DESC, l.BorrowID DESC
+                LIMIT 4";
+
+        $activityRows = $conn->query($activitySql)->fetchAll(PDO::FETCH_ASSOC);
+
+
+        $renderRows = static function (array $loans): void {
+            if (!$loans) {
+                echo '<tr><td colspan="6">No loan records found.</td></tr>';
+                return;
+            }
+
+            foreach ($loans as $loan) {
+                $borrowed = new DateTimeImmutable($loan['DateBorrowed']);
+                $due = new DateTimeImmutable($loan['DueDate']);
+                $borrowDue = $borrowed->format('F j') . ' – ' . $due->format('j, Y');
+
+                $returned = $loan['DateReturned']
+                    ? (new DateTimeImmutable($loan['DateReturned']))->format('F j, Y')
+                    : '—';
+
+                $isReturned = $loan['DateReturned'] !== null;
+                $statusLabel = $isReturned ? 'Returned' : 'Borrowed';
+                $statusClass = $isReturned ? 'badge-returned' : 'badge-pending';
+
+                echo '<tr>';
+                echo '<td>' . htmlspecialchars($loan['BookTitle'], ENT_QUOTES, 'UTF-8') . '</td>';
+                echo '<td>' . htmlspecialchars($loan['MemberName'], ENT_QUOTES, 'UTF-8') . '</td>';
+                echo '<td>' . htmlspecialchars($borrowDue, ENT_QUOTES, 'UTF-8') . '</td>';
+                echo '<td>' . htmlspecialchars($returned, ENT_QUOTES, 'UTF-8') . '</td>';
+                echo '<td>' . ($isReturned
+                    ? '₱ ' . number_format((float) $loan['Fine'], 2)
+                    : '—') . '</td>';
+                echo '<td><span class="badge-status ' . $statusClass . '">'
+                    . $statusLabel . '</span></td>';
+                echo '</tr>';
+            }
+        };
+
+        echo '<div class="row">';
+
+        echo '<div class="col-lg-6"><div class="card shadow-md bot-analytics w-100">';
+        echo '<div class="card-body"><h2 class="h6 card-title">Active Loans</h2>';
+        echo '<div class="table-responsive"><table class="table lms-table table-striped">';
+        echo '<thead><tr><th>Book</th><th>Member</th><th>Borrow &amp; Due date</th>';
+        echo '<th>Return Date</th><th>Fine</th><th>Status</th></tr></thead>';
+        echo '<tbody>';
+        $renderRows($monitoringRows);
+        echo '</tbody></table></div></div></div></div>';
+
+        // Recent activities: newest loan records, shown separately.
+        echo '<div class="col-lg-6"><div class="card shadow-md bot-analytics w-100">';
+        echo '<div class="card-body"><h2 class="h6 card-title">Recent Loan Records</h2>';
+        echo '<div class="table-responsive"><table class="table lms-table table-striped">';
+        echo '<thead><tr><th>Book</th><th>Member</th><th>Borrow &amp; Due date</th>';
+        echo '<th>Return Date</th><th>Fine</th><th>Status</th></tr></thead>';
+        echo '<tbody>';
+        $renderRows($activityRows);
+        echo '</tbody></table></div></div></div></div>';
+
+        echo '</div>';
+    } catch (Throwable $e) {
+        error_log($e->getMessage());
+        echo '<p>Could not load library loan records.</p>';
+    }
+}
+
 ?>

@@ -1,6 +1,5 @@
 <?php /* Dashboard stats cards - included by adminDash.php ($conn is available here) */ ?>
 <!-- ============== DASHBOARD SECTION ============== -->
-<?php require_once "../Controller/loanCharts.php"; ?>
 <!-- take-home books -->
 <div id="section-dashboard" class="section active">
 
@@ -132,86 +131,12 @@
                         </div>
                     </div> -->
     <!-- Library table -->
-    <div class="row">
-        <div class="col-lg-6">
-            <div class="card shadow-md bot-analytics w-100">
-                <div class="card-body">
-                    <h2 class="h6 card-title">Library Monitoring </h2>
-                    <div class="top-right">
+    <?php renderLibraryMonitoring($conn); ?>
 
-                        <span class="view-details"><a href="">View Details <i
-                                    class=" bi bi-arrow-right  "></i></a></span>
-                    </div>
-                    <div class="table-responsive">
-                        <table class="table lms-table table-striped">
-                            <thead>
-                                <tr>
-                                    <th>Book</th>
-                                    <th>Member</th>
-                                    <th>Borrow & Due date</th>
-                                    <th>Return Date</th>
-                                    <th>Fine</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody id="book-transaction-log">
-                                <tr>
-                                    <td>Atomic Habits</td>
-                                    <td>Fernando Basibas</td>
-                                    <td>January 23 - 26, 2025</td>
-                                    <td>January 26, 2025</td>
-                                    <td> ----- </td>
-                                    <td><span class="badge-status badge-returned">Returned</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Library table -->
-        <div class="col-lg-6">
-            <div class="card shadow-md bot-analytics w-100">
-                <div class="card-body">
-                    <h2 class="h6 card-title">Recent Activities</h2>
-                    <div class="top-right">
-
-                        <span class="view-details"><a href="">View Details <i
-                                    class=" bi bi-arrow-right  "></i></a></span>
-                    </div>
-                    <div class="table-responsive">
-                        <table class="table lms-table table-striped">
-                            <thead>
-                                <tr>
-                                    <th>Book</th>
-                                    <th>Member</th>
-                                    <th>Borrow & Due date</th>
-                                    <th>Return Date</th>
-                                    <th>Fine</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody id="book-transaction-log">
-                                <tr>
-                                    <td>Atomic Habits</td>
-                                    <td>Fernando Basibas</td>
-                                    <td>January 23 - 26, 2025</td>
-                                    <td>January 26, 2025</td>
-                                    <td> ----- </td>
-                                    <td><span class="badge-status badge-pending">Pending</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <div id="tip" class="badge text-dark fs-6 fw-normal"></div>
 
-
+</div>
 </div>
 
 

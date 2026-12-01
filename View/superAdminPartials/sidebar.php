@@ -57,17 +57,17 @@
                 <span class="description">Return Books</span> <span class="right-align"> > </span>
             </button>
             
-            <p class="sidebar-section-category">Library Activities</p>
+            <!-- <p class="sidebar-section-category">Library Activities</p> -->
 
-            <button class="nav-link nav-item-lms" data-section="activity" onclick="showSection(this);">
+            <!-- <button class="nav-link nav-item-lms" data-section="activity" onclick="showSection(this);">
                 <span class="icon"><i class="bi bi-file-text"></i></span>
                 <span class="description">Activity Log</span> <span class="right-align"> > </span>
-            </button>
+            </button> -->
             
-            <button class="nav-link nav-item-lms" data-section="reports" onclick="showSection(this);">
+            <!-- <button class="nav-link nav-item-lms" data-section="reports" onclick="showSection(this);">
                 <span class="icon"><i class="bi bi-flag"></i></i></span>
                 <span class="description">Reports</span> <span class="right-align"> > </span>
-            </button>
+            </button> -->
 
             <!-- <p class="sidebar-section-category"></p>
 

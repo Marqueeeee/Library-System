@@ -15,6 +15,9 @@
 
 function showSection(btn) {
   const target = btn.dataset.section;
+  console.log("target:", target);
+  console.log("section found:", document.getElementById("section-" + target));
+
 
   // nav highlight: only touch nav buttons
   document.querySelectorAll(".nav-item-lms").forEach((b) => {
@@ -28,6 +31,9 @@ function showSection(btn) {
 
   const section = document.getElementById("section-" + target);
   if (section) section.classList.add("active");
+  console.log("section:", section);
+  console.log("parent section:", section?.parentElement?.closest(".section"));
+  console.log("display:", section && getComputedStyle(section).display);
 }
 
 function closeOffcanvas() {

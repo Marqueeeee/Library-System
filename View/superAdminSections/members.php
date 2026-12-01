@@ -130,9 +130,9 @@
                         <button class="btn btn-secondary btn-sm" onclick="toggleForm('memberForm')"><i
                                 class="bi bi-backspace me-1"></i>Cancel</button>
                     </div>
+                </div>
             </form>
         </div>
 
     </div>
-</div>
 </div>

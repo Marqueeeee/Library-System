@@ -3,6 +3,7 @@
 require_once "../Config/connDB.php";
 require_once "../Controller/showTables.php";
 require_once "../Controller/dashboardStats.php";
+require_once "../Controller/loanCharts.php";
 
 $conn = $connDB->getConn();
 
