@@ -91,6 +91,7 @@
                             <option value="Discarded">Discarded</option>
                             <option value="To Carbag">To Carbag</option>
                             <option value="Missing">Missing</option>
+                            <option value="Damaged">Damaged</option>
                         </select>
                     </div>
 

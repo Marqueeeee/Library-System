@@ -334,6 +334,9 @@
                         case "Missing": //red
                             echo '<td><span class="badge-status badge-borrowed">Missing</span></td>';
                             break;
+                        case "Damaged": //red
+                            echo '<td><span class="badge-status badge-borrowed">Damaged</span></td>';
+                            break;
                     }
                     echo "<td>";
 
