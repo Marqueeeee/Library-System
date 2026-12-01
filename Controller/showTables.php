@@ -123,6 +123,7 @@
 
             echo '<thead>
                 <tr>
+                    <th>Membership ID </th>
                     <th>Student ID</th>
                     <th>Email</th>
                     <th>First Name</th>
@@ -141,6 +142,7 @@
                 $memberID = (int) $row["memberID"];
 
                 echo "<tr>";
+                echo "<td>" . $escape($row["memberID"]) . "</td>";
                 echo "<td>" . $escape($row["AccountID"]) . "</td>";
                 echo "<td><a href='borrowingHistory.php?accountID="
                     . rawurlencode((string) $row["AccountID"]) . "'>"
