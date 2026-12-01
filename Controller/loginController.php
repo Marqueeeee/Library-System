@@ -21,8 +21,17 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
                 $_SESSION['name'] = $row['firstName'];
                 switch ($row['accountType']) {
                     case "User":
-                        header("Location: ../View/dashboardStud.php");
                         $_SESSION['accountType'] = $row['accountType'];
+                        
+                        $sql = "SELECT memberID from tblmembers where Email = " . "'$email'";
+                        $result = $conn->query($sql);
+                        //check if email matches
+                        if ($result->rowCount() > 0) {
+                            $row = $result->fetch();
+                            $_SESSION['user_id'] = $row['memberID'];
+                        }
+                        header("Location: ../View/dashboardStud.php");
+                        
                         break;
                     case "Faculty":
                         header("Location: ../View/facultyDash.php");

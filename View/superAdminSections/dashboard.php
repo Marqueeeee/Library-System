@@ -62,7 +62,7 @@
                             <i class="bi bi-back stat-icon"></i>
                             <div>
                                 <?php countReturnedBooks($conn); ?>
-                                <div class="stat-label">Books <br> To Return</div>
+                                <div class="stat-label">Books <br> Returned</div>
                             </div>
                         </div>
                     </div>

@@ -247,7 +247,7 @@
 
                     <!-- activity log + dashboard analytics -->
                         <!-- <?php // showBorrowLog($conn); ?> Summarize reports -->
-                        <?php showReturned($conn, "Admin"); ?>
+                        <?php showReturned($conn); ?>
                                         
                     </table>
                 </div>

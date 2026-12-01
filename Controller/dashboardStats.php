@@ -68,7 +68,7 @@ function countBooks($conn)
 function countBorrowedBooks($conn)
 {
     try {
-        $sql = "SELECT count(BorrowID) as Count FROM tblbookloans WHERE Status == 'borrowed'";
+        $sql = "SELECT count(BorrowID) as Count FROM tblbookloans WHERE Status = 'borrowed'";
         // Execute the SQL query
         $result = $conn->query($sql);
         // Process the result set
@@ -90,7 +90,51 @@ function countBorrowedBooks($conn)
 function countReturnedBooks($conn)
 {
     try {
-        $sql = "SELECT count(BorrowID) as Count FROM tblbookloans WHERE Status == 'returned'";
+        $sql = "SELECT count(BorrowID) as Count FROM tblbookloans WHERE Status = 'returned'";
+        // Execute the SQL query
+        $result = $conn->query($sql);
+        // Process the result set
+        if ($result->rowCount() > 0) {
+            // Output data of each row
+            while ($row = $result->fetch()) {
+                echo '<div class="stat-num">' . $row['Count'] . '</div>';
+            }
+            unset($result);
+        } else {
+            echo '<div class="stat-num">0</div>';
+        }
+
+    } catch (PDOException $e) {
+        echo "Error: " . $e->getMessage();
+    }
+}
+
+function countOverdueBooks($conn)
+{
+    try {
+        $sql = "SELECT count(BorrowID) as Count FROM tblbookloans WHERE Status != 'returned' AND DueDate < CURRENT_DATE";
+        // Execute the SQL query
+        $result = $conn->query($sql);
+        // Process the result set
+        if ($result->rowCount() > 0) {
+            // Output data of each row
+            while ($row = $result->fetch()) {
+                echo '<div class="stat-num">' . $row['Count'] . '</div>';
+            }
+            unset($result);
+        } else {
+            echo '<div class="stat-num">0</div>';
+        }
+
+    } catch (PDOException $e) {
+        echo "Error: " . $e->getMessage();
+    }
+}
+
+function countOverdueBooksStud($conn)
+{
+    try {
+        $sql = "SELECT count(BorrowID) as Count FROM tblbookloans WHERE Status != 'returned' AND DueDate < CURRENT_DATE AND MembershipID =" . $_SESSION['user_id'];
         // Execute the SQL query
         $result = $conn->query($sql);
         // Process the result set
@@ -112,7 +156,7 @@ function countReturnedBooks($conn)
 function countReturnedBooksStud($conn)
 {
     try {
-        $sql = "SELECT count(BorrowID) as Count FROM tblbookloans WHERE Status == 'returned' AND MembershipID =" . $_SESSION['user_id'];
+        $sql = "SELECT count(BorrowID) as Count FROM tblbookloans WHERE Status = 'returned' AND MembershipID =" . $_SESSION['user_id'];
         // Execute the SQL query
         $result = $conn->query($sql);
         // Process the result set
@@ -134,7 +178,29 @@ function countReturnedBooksStud($conn)
 function countBorrowedBooksStud($conn)
 {
     try {
-        $sql = "SELECT count(BorrowID) as Count FROM tblbookloans WHERE Status == 'borrowed' AND MembershipID =" . $_SESSION['user_id'];
+        $sql = "SELECT count(BorrowID) as Count FROM tblbookloans WHERE Status = 'borrowed' AND MembershipID =" . $_SESSION['user_id'];
+        // Execute the SQL query
+        $result = $conn->query($sql);
+        // Process the result set
+        if ($result->rowCount() > 0) {
+            // Output data of each row
+            while ($row = $result->fetch()) {
+                echo '<div class="stat-num">' . $row['Count'] . '</div>';
+            }
+            unset($result);
+        } else {
+            echo '<div class="stat-num">0</div>';
+        }
+
+    } catch (PDOException $e) {
+        echo "Error: " . $e->getMessage();
+    }
+}
+
+function totalBorrowedBooks($conn)
+{
+    try {
+        $sql = "SELECT count(BorrowID) as Count FROM tblbookloans WHERE MembershipID =" . $_SESSION['user_id'];
         // Execute the SQL query
         $result = $conn->query($sql);
         // Process the result set
