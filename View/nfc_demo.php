@@ -208,23 +208,23 @@ if (isset($_GET["api"])) {
 <body class="bg-light">
     <main class="container py-5">
     <h1 class="mb-4 fw-bold"><i class="bi bi-upc-scan me-3"></i>Library NFC</h1>
-    <div id="status" class="alert alert-info">Ready.</div>
+    <div id="status" class="alert alert-secondary mt-3  ">Ready.</div>
 
     <div class="card mb-4">
-        <div class="card-body">
-        <h2 class="h5 fw-bold">Write a tag</h2>
+        <div class="card-body pb-4">
+        <h2 class="h5 fw-bold mb-4">Write a tag</h2>
         <div class="row g-3">
             <div class="col-md-6">
             <label class="form-label" for="memberId">Member ID</label>
             <input class="form-control" id="memberId" autocomplete="off">
-            <button class="btn btn-outline-primary mt-2" onclick="writeTag('M','memberId')">
+            <button class="btn btn-outline-primary mt-4" onclick="writeTag('M','memberId')">
                 Write member tag
             </button>
             </div>
             <div class="col-md-6">
             <label class="form-label" for="accessionNo">Accession No.</label>
             <input class="form-control" id="accessionNo" autocomplete="off">
-            <button class="btn btn-outline-primary mt-2" onclick="writeTag('A','accessionNo')">
+            <button class="btn btn-outline-primary mt-4" onclick="writeTag('A','accessionNo')">
                 Write book tag
             </button>
             </div>
@@ -232,42 +232,43 @@ if (isset($_GET["api"])) {
         </div>
     </div>
 
-    <div class="d-flex gap-2">
+    <div class="d-flex gap-3">
         <button class="btn btn-success" onclick="start('BORROW')"><i class="bi bi-bag-plus me-2"></i>Borrow book</button>
         <button class="btn btn-warning" onclick="start('RETURN')"><i class="bi bi-arrow-return-left me-2"></i>Return book</button>
     </div>
     </main>
-<script>
-const statusBox = document.getElementById("status");
 
-async function postApi(action, data) {
-  const body = new URLSearchParams(data);
-  const r = await fetch("?api=" + action, {method:"POST", body});
-  const j = await r.json();
-  if (!r.ok || !j.ok) throw new Error(j.error || "Request failed");
-  return j;
-}
-async function start(mode) {
-  try {
-    const j = await postApi("start", {mode});
-    statusBox.textContent = j.message;
-  } catch (e) { statusBox.textContent = e.message; }
-}
-async function writeTag(type, inputId) {
-  try {
-    const id = document.getElementById(inputId).value.trim();
-    const j = await postApi("write", {type, id});
-    statusBox.textContent = j.message;
-  } catch (e) { statusBox.textContent = e.message; }
-}
-async function poll() {
-  try {
-    const r = await fetch("?api=poll");
-    const j = await r.json();
-    if (j.messages?.length) statusBox.textContent = j.messages.join(" ");
-  } catch (_) {}
-}
-setInterval(poll, 1000);
-</script>
+    <script>
+        const statusBox = document.getElementById("status");
+
+        async function postApi(action, data) {
+        const body = new URLSearchParams(data);
+        const r = await fetch("?api=" + action, {method:"POST", body});
+        const j = await r.json();
+        if (!r.ok || !j.ok) throw new Error(j.error || "Request failed");
+        return j;
+        }
+        async function start(mode) {
+        try {
+            const j = await postApi("start", {mode});
+            statusBox.textContent = j.message;
+        } catch (e) { statusBox.textContent = e.message; }
+        }
+        async function writeTag(type, inputId) {
+        try {
+            const id = document.getElementById(inputId).value.trim();
+            const j = await postApi("write", {type, id});
+            statusBox.textContent = j.message;
+        } catch (e) { statusBox.textContent = e.message; }
+        }
+        async function poll() {
+        try {
+            const r = await fetch("?api=poll");
+            const j = await r.json();
+            if (j.messages?.length) statusBox.textContent = j.messages.join(" ");
+        } catch (_) {}
+        }
+        setInterval(poll, 1000);
+    </script>
 </body>
 </html>
