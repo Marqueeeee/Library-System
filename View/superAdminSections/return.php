@@ -14,10 +14,10 @@
                 <input type="text" name="member-search" id="member-search" class="form-control"
                     placeholder="Search borrower, date, status, ..."
                     oninput="filterTable('borrowingBooks', this.value)">
-                <a href="addReturn.php">
+                <!-- <a href="addReturn.php">
                     <button class="btn btn-danger btn-md me-2" onclick="toggleForm('memberForm')"><i
                             class="bi bi-arrow-return-left me-1"></i> Return a Book</button>
-                </a>
+                </a> -->
                 <!-- <a href="addReturn.php">
                                 <button class="btn btn-warning btn-md  me-5" onclick="toggleForm('memberForm')"><i
                                 class="bi bi-arrow-left me-1"></i> Returning Book</button>
