@@ -2,7 +2,7 @@
 function countMembers($conn)
 {
     try {
-        $sql = "SELECT count(accountID) as Count FROM accounts where accountType='User'";
+        $sql = "SELECT count(memberID) as Count FROM tblmembers";
         // Execute the SQL query
         $result = $conn->query($sql);
         // Process the result set
@@ -24,7 +24,7 @@ function countMembers($conn)
 function countFaculty($conn)
 {
     try {
-        $sql = "SELECT count(accountID) as Count FROM accounts where accountType='Faculty'";
+        $sql = "SELECT count(facultyID) as Count FROM tblstaff";
         // Execute the SQL query
         $result = $conn->query($sql);
         // Process the result set
@@ -68,7 +68,7 @@ function countBooks($conn)
 function countBorrowedBooks($conn)
 {
     try {
-        $sql = "SELECT count(BorrowID) as Count FROM tblborrowedlist";
+        $sql = "SELECT count(BorrowID) as Count FROM tblbookloans WHERE Status == 'borrowed'";
         // Execute the SQL query
         $result = $conn->query($sql);
         // Process the result set
@@ -90,7 +90,7 @@ function countBorrowedBooks($conn)
 function countReturnedBooks($conn)
 {
     try {
-        $sql = "SELECT count(ReturnID) as Count FROM tblreturnedlist";
+        $sql = "SELECT count(BorrowID) as Count FROM tblbookloans WHERE Status == 'returned'";
         // Execute the SQL query
         $result = $conn->query($sql);
         // Process the result set
@@ -112,7 +112,7 @@ function countReturnedBooks($conn)
 function countReturnedBooksStud($conn)
 {
     try {
-        $sql = "SELECT count(ReturnID) as Count FROM tblreturnedlist WHERE MembershipID =" . $_SESSION['user_id'];
+        $sql = "SELECT count(BorrowID) as Count FROM tblbookloans WHERE Status == 'returned' AND MembershipID =" . $_SESSION['user_id'];
         // Execute the SQL query
         $result = $conn->query($sql);
         // Process the result set
@@ -134,7 +134,7 @@ function countReturnedBooksStud($conn)
 function countBorrowedBooksStud($conn)
 {
     try {
-        $sql = "SELECT count(BorrowID) as Count FROM tblborrowedlist WHERE MembershipID =" . $_SESSION['user_id'];
+        $sql = "SELECT count(BorrowID) as Count FROM tblbookloans WHERE Status == 'borrowed' AND MembershipID =" . $_SESSION['user_id'];
         // Execute the SQL query
         $result = $conn->query($sql);
         // Process the result set
