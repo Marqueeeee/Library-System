@@ -194,6 +194,16 @@
 
                 echo "</form>";
 
+
+                echo '<input id="memberId" type="hidden" value="'
+                    . $escape($row["memberID"]) . '">';
+                echo "<button type='button'
+                    class='btn btn-outline-primary btn-sm write-member-tag'
+                    data-member-id='" . $escape($row["memberID"]) . "'
+                    aria-label='Write NFC tag for this member'>";
+                echo "<i class='bi bi-nfc'></i> Write tag";
+                echo "</button>";
+
                 if ($type == "Admin") {
                     echo "<button onclick='confirmDelete(" . $row['memberID'] . ",1 )'><i class='bi bi-trash3-fill'></i></button>";
                 }
