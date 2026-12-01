@@ -21,6 +21,7 @@
 
     }
 
+
     tbody td form button:hover {
         background-color: #0B5ED7;
         color: #e5e6e9;
@@ -43,6 +44,41 @@
         color: #e5e6e9;
         transition: all 0.3s ease;
     }
+
+
+    tbody td button:nth-child(4){
+        color: #FF4444;
+        padding: 4px 10px;
+        font-size: 1rem;
+        border: transparent;
+        background-color: transparent;
+        border-radius: 4px;
+        margin: 0 6px;
+    }
+
+    tbody td button:nth-child(4):hover {
+        background-color: #FF4444;
+        color: #e5e6e9;
+        transition: all 0.3s ease;
+    }
+
+    tbody td button:nth-child(5){
+        color: #FF4444;
+        padding: 4px 10px;
+        font-size: 1rem;
+        border: transparent;
+        background-color: transparent;
+        border-radius: 4px;
+        margin: 0 6px;
+    }
+
+    tbody td button:nth-child(5):hover {
+        background-color: #FF4444;
+        color: #e5e6e9;
+        transition: all 0.3s ease;
+    }
+
+
 
     tbody td form .bi-printer {
         color: #111113;
@@ -234,16 +270,16 @@
             if ($result->rowCount() > 0) {
                 echo
                     '<thead>
-                <tr>
-                    <th>Faculty ID</th>
-                    <th>First Name</th>
-                    <th>Last Name</th>
-                    <th>Email</th>
-                    <th>Contact No.</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>';
+                        <tr>
+                            <th>Faculty ID</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Email</th>
+                            <th>Contact No.</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>';
 
                 $escape = static function ($value) {
                     return htmlspecialchars((string) ($value ?? ""), ENT_QUOTES, "UTF-8");
@@ -279,7 +315,7 @@
                     echo "<button type='submit'><i class='bi bi-pencil-square'></i></button>";
                     echo "</form>";
 
-                    echo "<button onclick='confirmDelete(" . $row['facultyID'] . ",5 )'><i class='bi bi-trash3-fill'></i></button>";
+                    echo "<button onclick='confirmDelete(" . $row['facultyID'] . ",5 )'><i class='bi bi-trash3-fill trash'></i></button>";
 
                     echo "</td>";
                     echo "</tr>";

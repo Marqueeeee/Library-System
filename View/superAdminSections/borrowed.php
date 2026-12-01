@@ -1,5 +1,5 @@
 <?php /* Borrow / Return section - included by adminDash.php ($conn is available here) */ ?>
-<!-- ============== BORROWING/RETURNS SECTION ============== -->
+<!-- ============== BORROWING SECTION ============== -->
 <div id="section-borrowed" class="section">
     <div class="panel">
         <div class="section-heading">

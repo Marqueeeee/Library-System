@@ -64,33 +64,33 @@
     <div class="sidebar d-none d-md-block">
         <nav class="nav flex-column">
 
-            <!-- System Abbreviation: LMS (Library Management System) -->
+        
+        <!-- System Abbreviation: LMS (Library Management System) -->
             <div class="card" id="brand">
-                <h3 class="card-title">LMS</h3>
+                    <img src="../View/SPIST_logo.jpg" alt="SPIST_logo">
             </div>
 
             <!-- User Information Section -->
             <div class="sidebar-user">
-                <div class="avatar"><i class="bi bi-person-badge"></i></div>
+                <i class="bi bi-person-check avatar"></i>
                 <div class="user-info">
-                    <div>
-                        <span class="status-dot"></span>
-                        <span class="label-active">active</span>
-                    </div>
+
                     <div class="label-name" id="currentName"></div>
-                    <div class="stud-email" id="currentEmail"></div>
+                    <span class="label-active">Library Staff</span>           
+                    <span class="label-active">(Admin)</span>           
+
                 </div>
             </div>
 
             <!-- Sidebar navigation buttons -->
             <button class="nav-link nav-item-lms active" data-section="dashboard" onclick="showSection(this);">
-                <span class="icon"><i class="bi bi-house"></i></span>
+                <span class="icon"><i class="bi bi-grid"></i></span>
                 <span class="description">Dashboard</span> <span class="right-align"> > </span>
             </button>
 
             <button class="nav-link nav-item-lms" data-section="members" onclick="showSection(this);">
                 <span class="icon"><i class="bi bi-people"></i></span>
-                <span class="description">Borrowers</span> <span class="right-align"> > </span>
+                <span class="description">Members</span> <span class="right-align"> > </span>
             </button>
 
             <button class="nav-link nav-item-lms" data-section="books" onclick="showSection(this);">
@@ -99,18 +99,14 @@
             </button>
 
             <button class="nav-link nav-item-lms" data-section="borrowed" onclick="showSection(this);">
-                <span class="icon"> <i class="bi bi-bag"></i></span>
-                <span class="description">Borrow/Return</span> <span class="right-align"> > </span>
+                <span class="icon"> <i class="bi bi-bag-plus"></i></span>
+                <span class="description">Borrowing Books</span> <span class="right-align"> > </span>
             </button>
 
-            <!-- <button class="nav-link nav-item-lms" data-section="toreturn" onclick="showSection(this);">
-                <span class="icon"><i class="bi bi-back"></i></span>
-                <span class="description">To Return List</span> <span class="right-align"> > </span>
-            </button> -->
 
-            <button class="nav-link nav-item-lms" data-section="returned" onclick="showSection(this);">
+            <button class="nav-link nav-item-lms" data-section="return" onclick="showSection(this);">
                 <span class="icon"><i class="bi bi-arrow-return-left"></i></span>
-                <span class="description">Returned List</span> <span class="right-align"> > </span>
+                <span class="description">Return Books</span> <span class="right-align"> > </span>
             </button>
 
             <!-- <button class="nav-link nav-item-lms" data-section="database" onclick="showSection(this);">
@@ -165,7 +161,7 @@
                 <button class="nav-link nav-item-lms" data-section="members"
                     onclick="showSection(this); closeOffcanvas();">
                     <span class="icon"><i class="bi bi-people"></i></span>
-                    <span class="description">Borrowers</span> <span class="right-align"> > </span>
+                    <span class="description">Members</span> <span class="right-align"> > </span>
                 </button>
 
                 <button class="nav-link nav-item-lms" data-section="books"
@@ -209,63 +205,84 @@
                 aria-controls="mobileSidebar" aria-label="Toggle navigation">
                 <i class="bi bi-list"></i>
             </button>
-            <span>Library Management System</span>
+            <div class="sys-sch">
+                <span>Welcome, Administrator!</span>
+                <p> Southern Philippines Institute of Science and Technology</p>
+            </div>
+
+            <div class="date-time">
+                <div class="date">Monday, December 2, 2026</div>
+                <div class="time">12:30 PM</div>
+            </div>
         </div>
         <div class="page-body">
 
             <!-- ============== DASHBOARD SECTION ============== -->
             <div id="section-dashboard" class="section active">
-                <div class="row">
-                <div class="col-md-6">
-                        <div class="btn stat-card" data-section="books" onclick="showSection(this);">
+
+                <!-- //Status-cards -->
+                <div class="row card-stat">
+                    <div class="col-sm-2 ">
+                        <div class="btn stat-card" data-section="books" onclick="showSection(this);"
+                            style="background-color: #045224;">
+                            <i class="bi bi-stack stat-icon"></i>
                             <div>
                                 <?php countBooks($conn); ?>
-                                <div class="stat-label">Book Accessions</div>
+                                <div class="stat-label">Total <br> Book Accessions</div>
                             </div>
-                            <i class="bi bi-book stat-icon"></i>
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="btn stat-card" data-section="members" onclick="showSection(this);">
+                    <!-- <div class="col-sm-2">
+                                    <div class="btn stat-card" data-section="books" onclick="showSection(this);" style="background-color: #116434;">
+                                        <i class="bi bi-book-half stat-icon"></i>
+                                        <div>
+                                            <?php countBooks($conn); ?>
+                                            <div class="stat-label">Total Book Compilations</div>
+                                        </div>
+                                    </div>
+                                </div> -->
+                    <div class="col-sm-2">
+                        <div class="btn stat-card" data-section="members" onclick="showSection(this);"
+                            style="background-color: #287936 ;">
+                            <i class="bi bi-people-fill stat-icon"></i>
                             <div>
                                 <?php countMembers($conn); ?>
-                                <div class="stat-label">Registered Members</div>
+                                <div class="stat-label">Registered <br> Members</div>
                             </div>
-                            <i class="bi bi-people stat-icon"></i>
                         </div>
                     </div>
-
-                </div>
-
-                <div class="row">
-                    <div class="col-md-4">
-                        <div class="btn stat-card" data-section="borrowed" onclick="showSection(this);">
+                    <div class="col-sm-2">
+                        <div class="btn stat-card" data-section="faculty" onclick="showSection(this);"
+                            style="background-color: #268d3c;">
+                            <i class="bi bi-person-badge stat-icon"></i>
                             <div>
-                                <?php countBorrowedBooks($conn); ?>
-                                <div class="stat-label">Total Borrowed Books</div>
+                                <?php countFaculty($conn); ?>
+                                <div class="stat-label">Staff <br> Members</div>
                             </div>
-                            <i class="bi bi-bag-check stat-icon"></i>
                         </div>
                     </div>
-                    <div class="col-md-4">
-                        <div class="btn stat-card" data-section="toreturn" onclick="showSection(this);">
+                    <div class="col-sm-2">
+                        <div class="btn stat-card" data-section="borrowed" onclick="showSection(this);"
+                            style="background-color: #58a32d;">
+                            <i class="bi bi-bag-plus-fill stat-icon"></i>
                             <div>
                                 <?php countBorrowedBooks($conn); ?>
-                                <div class="stat-label">To Return Books</div>
+                                <div class="stat-label">Books <br> Borrowed</div>
                             </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="btn stat-card" data-section="returned" onclick="showSection(this);"
+                            style="background-color: #3cac20; ;">
                             <i class="bi bi-back stat-icon"></i>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="btn stat-card" data-section="returned" onclick="showSection(this);">
                             <div>
                                 <?php countReturnedBooks($conn); ?>
-                                <div class="stat-label">Returned Books</div>
+                                <div class="stat-label">Books <br> Returned</div>
                             </div>
-                            <i class="bi bi-arrow-return-left stat-icon"></i>
                         </div>
                     </div>
                 </div>
+
             </div>
 
             <!-- ============== MEMBERS SECTION ============== -->
@@ -274,14 +291,40 @@
                     <div class="section-heading">
                         <div class="icon-box">
                             <i class="bi bi-people-fill"></i>
-                            <h5>Borrowers Section</h5>
+                            <span>Members Section</span>
                         </div>
                     </div>
+
                     <div class="toolbar">
-                        <input type="text" class="form-control" name="member-search" id="member-search"
-                            class="form-control" placeholder="Quick Search"
-                            oninput="filterTable('membersTable', this.value)">
-                        <button class="btn btn-secondary btn-sm"><i class="bi bi-search"></i></button>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-search"></i></span>
+                            <input type="text" name="member-search" id="member-search" class="form-control"
+                                placeholder="Search name, email, ..." oninput="filterTable('booksTable', this.value)">
+                            <!-- <a href="addMember.php">
+                                <button class="btn btn-success btn-md me-5">
+                                    <i class="bi bi-person-add me-1"></i> Create Account
+                                </button>
+                            </a> -->
+                            <!-- <button class="btn btn-dark btn-md dl-file rounded-3" onclick="toggleForm(' ')"><i
+                                    class="bi bi-download me-1"></i> Download</button> -->
+
+                            <!-- <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="checkDefault">
+                                            <label class="form-check-label" for="checkDefault">
+                                                Select All
+                                            </label>
+                                        </div> -->
+
+                            <!-- <div class="dropdown">
+                                            <button class="btn btn-secondary dropdown-toggle ms-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                <i class="bi bi-filter"></i>Filter</button>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="#">Ascending</a></li>
+                                                <li><a class="dropdown-item" href="#">Descending</a></li>
+                                                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                            </ul>
+                                        </div> -->
+                        </div>
                     </div>
 
                     <!-- <button class="btn btn-success btn-md" onclick="toggleForm('memberForm')"><i
@@ -300,479 +343,458 @@
                             
                         </table>
                     </div>
+                   
+                </div>
 
-                    <div class="form-section" id="memberForm">
-                        <h6><i class="bi bi-person-plus me-2"></i>Add New Member</h6>
+            </div>
+        
+            <!-- ============== BOOKS SECTION ============== -->
+            <div id="section-books" class="section">
+                <div class="panel">
+                    <div class="section-heading">
+                        <div class="icon-box">
+                            <i class="bi bi-book-half"></i>
+                            <span>Book Accessions Section</h5>
+                        </div>
+                    </div>
 
-                        <form action="../Controller/insertMember.php" method="post">
-                            <div class="row g-3">
+                    <div class="toolbar">
+                        <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="text" name="member-search" id="member-search" class="form-control"
+                            placeholder="Search borrower, date, status, ..."
+                            oninput="filterTable('borrowingBooks', this.value)">
 
+                        <!-- <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="checkDefault">x
+                                        <label class="form-check-label" for="checkDefault">
+                                            Select All
+                                        </label>
+                                    </div> -->
 
+                        <!-- <div class="dropdown">
+                                        <button class="btn btn-secondary dropdown-toggle ms-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i class="bi bi-filter"></i>Filter</button>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">Ascending</a></li>
+                                            <li><a class="dropdown-item" href="#">Descending</a></li>
+                                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                        </ul>
+                                    </div> -->
+                        </div>
+                    </div>
+
+                    <!-- <button class="btn btn-success btn-md" onclick="toggleForm('bookForm')"><i
+                                class="bi bi-plus-lg me-1"></i>Add Book</button>
+                        <button class="btn btn-warning btn-md" onclick="toggleForm('borrowForm')"><i
+                                class="bi bi-bag-check me-1"></i>Borrow</button> -->
+
+                    <!-- <button class="btn btn-danger btn-md" data-bs-toggle="modal" data-bs-target="#delModal" disabled
+                            id="bookDelete"><i class="bi bi-trash3-fill" id="btnDelete"></i></button>
+                        <button class="btn btn-primary btn-md " onclick="toggleForm('updateBookForm')" disabled
+                            id="bookUpdate"><i class="bi bi-pencil-square" id="btnEdit"></i></button> -->
+
+                    <div class="table-responsive">
+                        <table class="table lms-table table-striped" id="booksTable">
+
+                            <?php showBooks($conn, "Faculty") ?>
+                        
+                        </table>
+                    </div>
+
+                    <!-- ================= ADD-BOOK FORM ================= -->
+                    <div class="form-section" id="bookForm">
+                        <h6><i class="bi bi-bookmark-plus me-2"></i>Add New Book</h6>
+                        <form action="../Controller/insertBook.php" method="post">
+                            <div class="row g-4">
                                 <div class="col-md-4">
-                                    <label class="form-label">First Name:</label>
-                                    <input type="text" class="form-control form-control-md" name="firstName" required
-                                        placeholder=>
+                                    <label class="form-label">Title:</label>
+                                    <input type="text" class="form-control form-control-md" name="title" required>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label">Last Name:</label>
-                                    <input type="text" class="form-control form-control-md" name="lastName" required
-                                        placeholder=>
+                                    <label class="form-label">Author:</label>
+                                    <input type="text" class="form-control form-control-md" name="author" required>
                                 </div>
                                 <div class="col-md-4">
-                                    <label class="form-label">Contact:</label>
-                                    <div class="input-group">
-                                        <input type="number" class="form-control form-control-sm" required
-                                            name="contact">
-                                    </div>
+                                    <label class="form-label">Genre:</label>
+                                    <select class="form-select form-select-xs" name="genre" required>
+                                        <option value="Fiction">Fiction</option>
+                                        <option value="Non-Fiction">Non-Fiction</option>
+                                        <option value="Drama">Drama</option>
+                                        <option value="Poetry">Poetry</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Category:</label>
+                                    <select class="form-select form-select-xs" name="category" required>
+                                        <option value="Exclusive">Exclusive</option>
+                                        <option value="Special">Special</option>
+                                        <option value="Textbook">Textbook</option>
+                                        <option value="Reference">Reference</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12 d-flex gap-3">
+                                    <button class="btn btn-success btn-sm" type="submit"><i
+                                            class="bi bi-bookmark-plus me-2"></i>Add
+                                        book</button>
+                                    <button class="btn btn-secondary btn-sm" onclick="  toggleForm('bookForm')"><i
+                                            class="bi bi-backspace me-2"></i>Cancel</button>
+                                </div>
+
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- ================= BORROW-BOOK FORM ================= -->
+                    <div class="form-section" id="borrowForm">
+                        <h6><i class="bi bi-bag-plus me-2"></i>Borrow Book</h6>
+
+                        <div class="row g-3">
+                            <form action="../Controller/insertBorrowed.php" method="post">
+                                <div class="col-md-4">
+                                    <label class="form-label">Book Number:</label>
+                                    <input type="text" class="form-control form-control-md" required name="bookID">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Membership Number:</label>
+
+                                    <input type="text" class="form-control form-control-md" required name="membershipID">
+
                                 </div>
                                 <br>
                                 <div class="col-12 d-flex gap-3">
-                                    <button class="btn btn-success btn-sm" type="submit"><i
-                                            class="bi bi-person-plus me-1"></i>Add
-                                        member</button>
-                                    <button class="btn btn-secondary btn-sm" onclick="toggleForm('memberForm')"><i
-                                            class="bi bi-backspace me-1"></i>Cancel</button>
+                                    <button class="btn btn-warning btn-sm" type="submit"><i
+                                            class="bi bi-bag-plus me-2"></i>Borrow</button>
+                                    <button class="btn btn-secondary btn-sm" onclick="toggleForm('borrowForm')"><i
+                                            class="bi bi-backspace me-2"></i>Cancel</button>
                                 </div>
-                        </form>
+                            </form>
+                        </div>
                     </div>
-                </div>
 
-                <div class="form-section" id="updateMember">
-                    <h6><i class="bi bi-person-plus me-2"></i>Update Member</h6>
+                    <!-- ================= UPDATE BOOK FORM ================= -->
+                    <div class="form-section" id="updateBookForm">
+                        <h6><i class="bi bi-bookmark-plus me-2"></i>Update Book</h6>
+                        <form action="../Controller/updateBook.php" method="post">
 
-                    <div class="row g-3">
-                        <form action="../Controller/updateMember.php" method="post">
-                            <input type="hidden" name="membershipID" id="membershipID">
-                            <div class="col-md-4">
-                                <label class="form-label">First Name:</label>
-                                <input type="text" class="form-control form-control-md" id='firstName' name="firstName"
-                                    required placeholder=>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label">Last Name:</label>
-                                <input type="text" class="form-control form-control-md" id='lastName' name="lastName"
-                                    required placeholder=>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label">Contact:</label>
-                                <div class="input-group">
-                                    <div class="input-group-text">09</div>
-                                    <input type="number" class="form-control form-control-sm" id='contact' required
-                                        name="contact">
+                            <input type="hidden" name="bookID" id="bookID">
+
+                            <div class="row g-6">
+                                <div class="col-md-6">
+                                    <label class="form-label">Title:</label>
+                                    <input type="text" class="form-control form-control-md" name="title" required
+                                        id="bookTitle">
                                 </div>
-                            </div>
-                            <br>
-                            <div class="col-12 d-flex gap-3">
-                                <button class="btn btn-success btn-sm" type="submit"><i
-                                        class="bi bi-person-plus me-1"></i>Update Member</button>
-                                <button class="btn btn-secondary btn-sm" onclick="toggleForm('updateMember')"><i
-                                        class="bi bi-backspace me-1"></i>Cancel</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ============== BOOKS SECTION ============== -->
-        <div id="section-books" class="section">
-            <div class="panel">
-                <div class="section-heading">
-                    <div class="icon-box">
-                        <i class="bi bi-book-half"></i>
-                        <h5>Book Accessions Section</h5>
-                    </div>
-                </div>
-
-                <div class="toolbar">
-
-                    <input type="text" name="member-search" id="member-search" class="form-control"
-                        placeholder="Quick Search" oninput="filterTable('booksTable', this.value)">
-                    <button class="btn btn-secondary btn-sm"><i class="bi bi-search"></i></button>
-
-                </div>
-
-                <!-- <button class="btn btn-success btn-md" onclick="toggleForm('bookForm')"><i
-                            class="bi bi-plus-lg me-1"></i>Add Book</button>
-                    <button class="btn btn-warning btn-md" onclick="toggleForm('borrowForm')"><i
-                            class="bi bi-bag-check me-1"></i>Borrow</button> -->
-
-                <!-- <button class="btn btn-danger btn-md" data-bs-toggle="modal" data-bs-target="#delModal" disabled
-                        id="bookDelete"><i class="bi bi-trash3-fill" id="btnDelete"></i></button>
-                    <button class="btn btn-primary btn-md " onclick="toggleForm('updateBookForm')" disabled
-                        id="bookUpdate"><i class="bi bi-pencil-square" id="btnEdit"></i></button> -->
-
-                <div class="table-responsive">
-                    <table class="table lms-table table-striped" id="booksTable">
-
-
-                        <?php showBooks($conn, "Faculty") ?>
-                       
-                    </table>
-                </div>
-
-                <!-- ================= ADD-BOOK FORM ================= -->
-                <div class="form-section" id="bookForm">
-                    <h6><i class="bi bi-bookmark-plus me-2"></i>Add New Book</h6>
-                    <form action="../Controller/insertBook.php" method="post">
-                        <div class="row g-4">
-                            <div class="col-md-4">
-                                <label class="form-label">Title:</label>
-                                <input type="text" class="form-control form-control-md" name="title" required>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label">Author:</label>
-                                <input type="text" class="form-control form-control-md" name="author" required>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label">Genre:</label>
-                                <select class="form-select form-select-xs" name="genre" required>
-                                    <option value="Fiction">Fiction</option>
-                                    <option value="Non-Fiction">Non-Fiction</option>
-                                    <option value="Drama">Drama</option>
-                                    <option value="Poetry">Poetry</option>
-                                </select>
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label">Category:</label>
-                                <select class="form-select form-select-xs" name="category" required>
-                                    <option value="Exclusive">Exclusive</option>
-                                    <option value="Special">Special</option>
-                                    <option value="Textbook">Textbook</option>
-                                    <option value="Reference">Reference</option>
-                                </select>
-                            </div>
-
-                            <div class="col-12 d-flex gap-3">
-                                <button class="btn btn-success btn-sm" type="submit"><i
-                                        class="bi bi-bookmark-plus me-2"></i>Add
-                                    book</button>
-                                <button class="btn btn-secondary btn-sm" onclick="  toggleForm('bookForm')"><i
-                                        class="bi bi-backspace me-2"></i>Cancel</button>
-                            </div>
-
-                        </div>
-                    </form>
-                </div>
-
-                <!-- ================= BORROW-BOOK FORM ================= -->
-                <div class="form-section" id="borrowForm">
-                    <h6><i class="bi bi-bag-plus me-2"></i>Borrow Book</h6>
-
-                    <div class="row g-3">
-                        <form action="../Controller/insertBorrowed.php" method="post">
-                            <div class="col-md-4">
-                                <label class="form-label">Book Number:</label>
-                                <input type="text" class="form-control form-control-md" required name="bookID">
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label">Membership Number:</label>
-
-                                <input type="text" class="form-control form-control-md" required name="membershipID">
-
-                            </div>
-                            <br>
-                            <div class="col-12 d-flex gap-3">
-                                <button class="btn btn-warning btn-sm" type="submit"><i
-                                        class="bi bi-bag-plus me-2"></i>Borrow</button>
-                                <button class="btn btn-secondary btn-sm" onclick="toggleForm('borrowForm')"><i
-                                        class="bi bi-backspace me-2"></i>Cancel</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- ================= UPDATE BOOK FORM ================= -->
-                <div class="form-section" id="updateBookForm">
-                    <h6><i class="bi bi-bookmark-plus me-2"></i>Update Book</h6>
-                    <form action="../Controller/updateBook.php" method="post">
-
-                        <input type="hidden" name="bookID" id="bookID">
-
-                        <div class="row g-6">
-                            <div class="col-md-6">
-                                <label class="form-label">Title:</label>
-                                <input type="text" class="form-control form-control-md" name="title" required
-                                    id="bookTitle">
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Author:</label>
-                                <input type="text" class="form-control form-control-md" name="author" required
-                                    id="bookAuthor">
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Genre:</label>
-                                <select class="form-select form-select-xs" name="genre" required id="bookGenre">
-                                    <option value="Fiction">Fiction</option>
-                                    <option value="Non-Fiction">Non-Fiction</option>
-                                    <option value="Drama">Drama</option>
-                                    <option value="Poetry">Poetry</option>
-                                </select>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Category:</label>
-                                <select class="form-select form-select-xs" name="category" required id="bookCategory">
-                                    <option value="Exclusive">Exclusive</option>
-                                    <option value="Special">Special</option>
-                                    <option value="Textbook">Textbook</option>
-                                    <option value="Reference">Reference</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="col-12 d-flex gap-3" style="margin-top: 1.2rem;">
-                            <button class="btn btn-success btn-sm" type="submit"><i
-                                    class="bi bi-bookmark-plus me-2"></i>Update
-                                book</button>
-                            <button class="btn btn-secondary btn-sm" onclick="toggleForm('updateBookForm')"><i
-                                    class="bi bi-backspace me-2"></i>Cancel</button>
-                        </div>
-
-                </div>
-                </form>
-            </div>
-        </div>
-        <!-- ============== BORROWED SECTION ============== -->
-        <div id="section-borrowed" class="section">
-            <div class="panel">
-                <div class="section-heading">
-                    <div class="icon-box">
-                        <i class="bi bi-bag-plus-fill"></i>
-                        <h5>Borrow/Return Section</h5>
-                    </div>
-                </div>
-
-
-                <div class="table-responsive">
-                    <table class="table lms-table table-striped" id="borrowedTable">
-
-                        <?php showBorrowed($conn) ?>
-                        
-                    </table>
-                </div>
-
-                <div class="form-section" id="borrowForm">
-                    <h6><i class="bi bi-bag-plus me-2"></i>Borrow Book</h6>
-
-                    <div class="row g-3">
-                        <form action="../Controller/insertBorrowed.php" method="post">
-                            <div class="col-md-4">
-                                <label class="form-label">Book Number:</label>
-                                <input type="text" class="form-control form-control-md" required name="bookID">
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label">Membership Number:</label>
-
-                                <input type="text" class="form-control form-control-md" required name="membershipID">
-
-                            </div>
-
-                            <div class="col-12 d-flex gap-3">
-                                <button class="btn btn-warning btn-sm" type="submit"><i
-                                        class="bi bi-bag-plus me-2"></i>Borrow</button>
-                                <button class="btn btn-secondary btn-sm" onclick="toggleForm('borrowForm')"><i
-                                        class="bi bi-backspace me-2"></i>Cancel</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- ================= UPDATE BORROWED FORM ================= -->
-                <div class="form-section" id="updateBorrowedForm">
-                    <h6><i class="bi bi-bookmark-plus me-2"></i>Update Borrowed Book</h6>
-                    <form action="../Controller/updateBorrowed.php" method="post">
-
-                        <input type="hidden" name="borrowedID" id="borrowedID">
-
-                        <div class="row g-3">
-
-                            <div class="col-md-2">
-                                <label class="form-label">Member Name:</label>
-                                <input type="text" class="form-control form-control-md" name="memberName" required
-                                    id="borrowerName">
-                            </div>
-                            <div class="col-md-2">
-                                <label class="form-label">Membership ID:</label>
-                                <div class="input-group">
-                                    <div class="input-group-text">100</div>
-                                    <input type="text" class="form-control form-control-md" name="membershipID" required
-                                        id="borrowerID">
+                                <div class="col-md-6">
+                                    <label class="form-label">Author:</label>
+                                    <input type="text" class="form-control form-control-md" name="author" required
+                                        id="bookAuthor">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Genre:</label>
+                                    <select class="form-select form-select-xs" name="genre" required id="bookGenre">
+                                        <option value="Fiction">Fiction</option>
+                                        <option value="Non-Fiction">Non-Fiction</option>
+                                        <option value="Drama">Drama</option>
+                                        <option value="Poetry">Poetry</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Category:</label>
+                                    <select class="form-select form-select-xs" name="category" required id="bookCategory">
+                                        <option value="Exclusive">Exclusive</option>
+                                        <option value="Special">Special</option>
+                                        <option value="Textbook">Textbook</option>
+                                        <option value="Reference">Reference</option>
+                                    </select>
                                 </div>
                             </div>
-                            <div class="col-md-4">
-                                <label class="form-label">Book Title:</label>
-                                <input type="text" class="form-control form-control-md" name="bookTitle" required
-                                    id="borrowedBookTitle">
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label">Book ID:</label>
-                                <input type="text" class="form-control form-control-md" name="bookID" required
-                                    id="borrowedBookID">
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label">Date Borrowed:</label>
-                                <input type="text" class="form-control form-control-md" name="date" required
-                                    id="borrowedDate">
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label">Due Date:</label>
-                                <input type="text" class="form-control form-control-md" name="dueDate" required
-                                    id="borrowedDueDate">
-                            </div>
-                            <div class="col-md-4">
-                                <label class="form-label">Status:</label>
-                                <select class="form-select form-select-xs" name="status" required id="borrowedStatus">
-                                    <option value="Borrowed">Borrowed</option>
-                                    <option value="Overdue">Overdue</option>
-                                </select>
-                            </div>
-                            <div class="col-12 d-flex gap-3">
+
+                            <div class="col-12 d-flex gap-3" style="margin-top: 1.2rem;">
                                 <button class="btn btn-success btn-sm" type="submit"><i
                                         class="bi bi-bookmark-plus me-2"></i>Update
                                     book</button>
                                 <button class="btn btn-secondary btn-sm" onclick="toggleForm('updateBookForm')"><i
                                         class="bi bi-backspace me-2"></i>Cancel</button>
                             </div>
-                        </div>
+
+                    </div>
                     </form>
                 </div>
-
-
-
-
             </div>
-
-            <!-- Borrow Receipt -->
-            <div class="form-section-receipt" id="printBorrowForm">
-                <div class="box">
-                    <h3>Library Management System</h3>
-                    <h5>Borrow Receipt</h5>
-                    <p id="date-borrowed">03/06/2026</p>
-
-                    <div class="receipt-details">
-                        <div class="label">Borrow ID:</div>
-                        <div class="value" id="borrow-id">.</div>
-
-                        <div class="label">Book ID:</div>
-                        <div class="value" id="book-id">.</div>
-
-                        <div class="label">Title:</div>
-                        <div class="value" id="title">.</div>
-
-                        <div class="label">Membership Name:</div>
-                        <div class="value" id="member-name">.</div>
-
+            <!-- ============== BORROWED SECTION ============== -->
+            <div id="section-borrowed" class="section">
+                <div class="panel">
+                    <div class="section-heading">
+                        <div class="icon-box">
+                            <i class="bi bi-bag-plus-fill"></i>
+                            <span>Borrowing Section</span>
+                        </div>
                     </div>
-                    <p class="dotted-top">Return date: <span class="return-date">2026-06-03</span></p>
-                    <button class="btn btn-primary" onclick="toggleForm('printBorrowForm')">Done</button>
+
+                    <div class="toolbar">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" name="member-search" id="member-search" class="form-control"
+                        placeholder="Search borrower, date, status, ..."
+                        oninput="filterTable('borrowingBooks', this.value)">
+                    <a href="addBorrow.php">
+                        <button class="btn btn-warning btn-md me-2" onclick="toggleForm('memberForm')"><i
+                                class="bi bi-bag-plus me-1"></i> Borrow a Book</button>
+                    </a>
+                    <!-- <a href="addReturn.php">
+                                    <button class="btn btn-warning btn-md  me-5" onclick="toggleForm('memberForm')"><i
+                                    class="bi bi-arrow-left me-1"></i> Returning Book</button>
+                                </a> -->
+                    <!-- <button class="btn btn-dark btn-md dl-file rounded-3" onclick="toggleForm('memberForm')"><i
+                            class="bi bi-download me-1"></i> Download</button> -->
+
+                    <!-- <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="" id="checkDefault">x
+                                    <label class="form-check-label" for="checkDefault">
+                                        Select All
+                                    </label>
+                                </div> -->
+
+                    <!-- <div class="dropdown">
+                                    <button class="btn btn-secondary dropdown-toggle ms-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="bi bi-filter"></i>Filter</button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#">Ascending</a></li>
+                                        <li><a class="dropdown-item" href="#">Descending</a></li>
+                                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                    </ul>
+                                </div> -->
                 </div>
-            </div>
-
-        </div>
-
-        <!-- ============== TO RETURN SECTION ============== -->
-        <div id="section-toreturn" class="section">
-            <div class="panel">
-                <div class="section-heading">
-                    <div class="icon-box">
-                        <i class="bi bi-back"></i>
-                        <h5>To return List</h5>
                     </div>
+
+                    <div class="table-responsive">
+                        <table class="table lms-table table-striped" id="borrowedTable">
+
+                            <?php showBorrowed($conn) ?>
+                            
+                        </table>
+                    </div>
+
+                    <div class="form-section" id="borrowForm">
+                        <h6><i class="bi bi-bag-plus me-2"></i>Borrow Book</h6>
+
+                        <div class="row g-3">
+                            <form action="../Controller/insertBorrowed.php" method="post">
+                                <div class="col-md-4">
+                                    <label class="form-label">Book Number:</label>
+                                    <input type="text" class="form-control form-control-md" required name="bookID">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Membership Number:</label>
+
+                                    <input type="text" class="form-control form-control-md" required name="membershipID">
+
+                                </div>
+
+                                <div class="col-12 d-flex gap-3">
+                                    <button class="btn btn-warning btn-sm" type="submit"><i
+                                            class="bi bi-bag-plus me-2"></i>Borrow</button>
+                                    <button class="btn btn-secondary btn-sm" onclick="toggleForm('borrowForm')"><i
+                                            class="bi bi-backspace me-2"></i>Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- ================= UPDATE BORROWED FORM ================= -->
+                    <div class="form-section" id="updateBorrowedForm">
+                        <h6><i class="bi bi-bookmark-plus me-2"></i>Update Borrowed Book</h6>
+                        <form action="../Controller/updateBorrowed.php" method="post">
+
+                            <input type="hidden" name="borrowedID" id="borrowedID">
+
+                            <div class="row g-3">
+
+                                <div class="col-md-2">
+                                    <label class="form-label">Member Name:</label>
+                                    <input type="text" class="form-control form-control-md" name="memberName" required
+                                        id="borrowerName">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">Membership ID:</label>
+                                    <div class="input-group">
+                                        <div class="input-group-text">100</div>
+                                        <input type="text" class="form-control form-control-md" name="membershipID" required
+                                            id="borrowerID">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Book Title:</label>
+                                    <input type="text" class="form-control form-control-md" name="bookTitle" required
+                                        id="borrowedBookTitle">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Book ID:</label>
+                                    <input type="text" class="form-control form-control-md" name="bookID" required
+                                        id="borrowedBookID">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Date Borrowed:</label>
+                                    <input type="text" class="form-control form-control-md" name="date" required
+                                        id="borrowedDate">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Due Date:</label>
+                                    <input type="text" class="form-control form-control-md" name="dueDate" required
+                                        id="borrowedDueDate">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Status:</label>
+                                    <select class="form-select form-select-xs" name="status" required id="borrowedStatus">
+                                        <option value="Borrowed">Borrowed</option>
+                                        <option value="Overdue">Overdue</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 d-flex gap-3">
+                                    <button class="btn btn-success btn-sm" type="submit"><i
+                                            class="bi bi-bookmark-plus me-2"></i>Update
+                                        book</button>
+                                    <button class="btn btn-secondary btn-sm" onclick="toggleForm('updateBookForm')"><i
+                                            class="bi bi-backspace me-2"></i>Cancel</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+
+
+
                 </div>
 
-                <button class="btn btn-success btn-mark" disabled id="toMarkReturned" type="submit" form="toReturn"><i
-                        class="bi bi-check-circle me-2"></i>Mark returned</button>
-
-                <form action="../Controller/insertReturned.php" method="POST" id="toReturn">
-                    <input type="hidden" id="toReturnID" name="returnID">
-                    <input type="hidden" id="memberName" name="name">
-                    <input type="hidden" id="returnedBookName" name="title">
-                    <input type="hidden" id="dateBorrowed" name="borrowDate">
-                    <input type="hidden" id="returnDueDate" name="dueDate">
-                    <input type="hidden" id="overDue" name="overDue">
-
-                </form>
-
-                <div class="table-responsive">
-                    <table class="table lms-table table-striped" id="toReturnTable">
-
-                        <?php showToReturn($conn); ?>
-
-                    </table>
-                </div>
-
-                <!-- Return Receipt -->
-                <div class="form-section-receipt" id="printReturnForm">
+                <!-- Borrow Receipt -->
+                <div class="form-section-receipt" id="printBorrowForm">
                     <div class="box">
                         <h3>Library Management System</h3>
-                        <h5>Return Receipt</h5>
-                        <p id="date-return">dd/mm/yyyy</p>
+                        <h5>Borrow Receipt</h5>
+                        <p id="date-borrowed">03/06/2026</p>
 
                         <div class="receipt-details">
                             <div class="label">Borrow ID:</div>
-                            <div class="value" id="borrow-id">BR001</div>
+                            <div class="value" id="borrow-id">.</div>
 
                             <div class="label">Book ID:</div>
-                            <div class="value" id="book-id">B004</div>
+                            <div class="value" id="book-id">.</div>
 
-                            <div class="label">Membership ID:</div>
-                            <div class="value" id="member-id">10018</div>
+                            <div class="label">Title:</div>
+                            <div class="value" id="title">.</div>
 
-                            <div class="label">Date Borrowed:</div>
-                            <div class="value" id="title">Dune</div>
+                            <div class="label">Membership Name:</div>
+                            <div class="value" id="member-name">.</div>
 
-                            <div class="label">Days Overdue:</div>
-                            <div class="value" id="title">14</div>
+                        </div>
+                        <p class="dotted-top">Return date: <span class="return-date">2026-06-03</span></p>
+                        <button class="btn btn-primary" onclick="toggleForm('printBorrowForm')">Done</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ============== RETURN SECTION ============== -->
+            <div id="section-return" class="section">
+                <div class="panel">
+                    <div class="section-heading">
+                        <div class="icon-box">
+                            <i class="bi bi-arrow-return-left"></i>
+                            <span>Return Section</span>
+                        </div>
+                    </div>
+
+                    <div class="toolbar">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" name="member-search" id="member-search" class="form-control"
+                        placeholder="Search borrower, date, status, ..."
+                        oninput="filterTable('borrowingBooks', this.value)">
+                    <!-- <a href="addReturn.php">
+                        <button class="btn btn-danger btn-md me-2" onclick="toggleForm('memberForm')"><i
+                                class="bi bi-arrow-return-left me-1"></i> Return a Book</button>
+                    </a> -->
+                    <!-- <a href="addReturn.php">
+                                    <button class="btn btn-warning btn-md  me-5" onclick="toggleForm('memberForm')"><i
+                                    class="bi bi-arrow-left me-1"></i> Returning Book</button>
+                                </a> -->
+                    <!-- <button class="btn btn-dark btn-md dl-file rounded-3" onclick="toggleForm('memberForm')"><i
+                            class="bi bi-download me-1"></i> Download</button> -->
+
+                    <!-- <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="" id="checkDefault">x
+                                    <label class="form-check-label" for="checkDefault">
+                                        Select All
+                                    </label>
+                                </div> -->
+
+                    <!-- <div class="dropdown">
+                                    <button class="btn btn-secondary dropdown-toggle ms-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="bi bi-filter"></i>Filter</button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#">Ascending</a></li>
+                                        <li><a class="dropdown-item" href="#">Descending</a></li>
+                                        <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                    </ul>
+                                </div> -->
+                </div>
+                    </div>
+
+                    <form action="../Controller/insertReturned.php" method="POST" id="toReturn">
+                        <input type="hidden" id="toReturnID" name="returnID">
+                        <input type="hidden" id="memberName" name="name">
+                        <input type="hidden" id="returnedBookName" name="title">
+                        <input type="hidden" id="dateBorrowed" name="borrowDate">
+                        <input type="hidden" id="returnDueDate" name="dueDate">
+                        <input type="hidden" id="overDue" name="overDue">
+
+                    </form>
+
+                    <div class="table-responsive">
+                        <table class="table lms-table table-striped" id="toReturnTable">
+
+                            <?php showReturned($conn); ?>
+
+                        </table>
+                    </div>
+
+                    <!-- Return Receipt -->
+                    <div class="form-section-receipt" id="printReturnForm">
+                        <div class="box">
+                            <h3>Library Management System</h3>
+                            <h5>Return Receipt</h5>
+                            <p id="date-return">dd/mm/yyyy</p>
+
+                            <div class="receipt-details">
+                                <div class="label">Borrow ID:</div>
+                                <div class="value" id="borrow-id">BR001</div>
+
+                                <div class="label">Book ID:</div>
+                                <div class="value" id="book-id">B004</div>
+
+                                <div class="label">Membership ID:</div>
+                                <div class="value" id="member-id">10018</div>
+
+                                <div class="label">Date Borrowed:</div>
+                                <div class="value" id="title">Dune</div>
+
+                                <div class="label">Days Overdue:</div>
+                                <div class="value" id="title">14</div>
+                            </div>
+
+                            <p class="dotted-top">Total: <span class="return-date"></span></p>
+                            <button class="btn btn-primary">Done</button>
                         </div>
 
-                        <p class="dotted-top">Total: <span class="return-date"></span></p>
-                        <button class="btn btn-primary">Done</button>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-        <!-- ============== DATABASE SECTION ============== -->
-
-        <div id="section-database" class="section">
-            <div class="panel">
-                <div class="section-heading">
-                    <div class="icon-box">
-                        <i class="bi bi-database"></i>
-                        <h5>Database Section</h5>
                     </div>
                 </div>
-
-                <h6>File Selection:</h6>
-
-                <input type="file" name="" id="fileInput" hidden>
-                <button type="button" class="btn btn-dark" id="importBtn">Import file</button>
-                <button type="button" class="btn btn-primary" id="exportBtn">Export file</button>
-
-
-
-
             </div>
+
         </div>
 
-        <!-- ============== ACTIVITY LOG SECTION ============== -->
-        <div id="section-returned" class="section">
-            <div class="panel">
-                <div class="section-heading">
-                    <div class="icon-box">
-                        <i class="bi bi-file-text"></i>
-                        <h5>Activity Log</h5>
-                    </div>
-                </div>
-
-                <div class="table-responsive">
-                    <table class="table  lms-table table-striped" id="returnedTable">
-                        <?php showReturned($conn, "Fculty") ?>
-                    </table>
-                </div>
-            </div>
-        </div>
+    
 
 
 
@@ -822,6 +844,47 @@
         </div>
 
         <script src="script.js"></script>
+        <script>
+
+        //Date and Time Display
+
+        const timeElement = document.querySelector(".time");
+        const dateElement = document.querySelector(".date");
+
+        /**
+         *
+         * @param {Date} date
+         */
+
+        function formatTime(date) {
+            const hours12 = date.getHours() % 12 || 12;
+            const minutes = date.getMinutes();
+            const amPm = date.getHours() >= 12 ? "PM" : "AM";
+
+            return `${hours12.toString().padStart(2, "0")}:${minutes.toString().padStart(2, "0")} ${amPm}`;
+        }
+
+        /**
+         *
+         * @param {Date} date
+         */
+
+        function formatDate(date) {
+            const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",];
+            const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December",];
+
+            return `${DAYS[date.getDay()]}, ${MONTHS[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+        }
+        setInterval(() => {
+            const now = new Date();
+
+            dateElement.textContent = formatDate(now);
+            timeElement.textContent = `| ${formatTime(now)}`;
+
+        }, 200);
+
+
+    </script>
 
     </div>
 
