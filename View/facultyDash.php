@@ -370,6 +370,11 @@
                             placeholder="Search borrower, date, status, ..."
                             oninput="filterTable('borrowingBooks', this.value)">
 
+                        <a href="createBook.php">
+                            <button class="btn btn-success btn-md " onclick="toggleForm('memberForm')"><i
+                                    class="bi bi-plus-lg me-1"></i> Add a Book</button>
+                        </a>
+
                         <!-- <div class="form-check">
                                         <input class="form-check-input" type="checkbox" value="" id="checkDefault">x
                                         <label class="form-check-label" for="checkDefault">
@@ -389,8 +394,6 @@
                     </div>
                 </div>
 
-                <button class="btn btn-success btn-md" onclick="toggleForm('bookForm')"><i
-                        class="bi bi-plus-lg me-1"></i>Add Book</button>
                 <!--      <button class="btn btn-warning btn-md" onclick="toggleForm('borrowForm')"><i
                                 class="bi bi-bag-check me-1"></i>Borrow</button> -->
 

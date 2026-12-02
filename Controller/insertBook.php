@@ -17,14 +17,24 @@ try {
     // Execute with values
     $stmt->execute([$callNo, $title, $author, $copyright, $publisher, "Available"]);
 
-    header("Location: ../View/superAdmin.php?msg=added");
-    exit();
+    if ($_SESSION['accountType'] == "Admin") {
+        header("Location: ../View/superAdmin.php?msg=added");
+        exit();
+    } else {
+        header("Location: ../View/facultyDash.php?msg=added");
+        exit();
+    }
     
 } catch (PDOException $e) {
     echo "Error: " . $e->getMessage();
 
-    header("Location: ../View/superAdmin.php?msg=error");
-    exit();
+    if ($_SESSION['accountType'] == "Admin") {
+        header("Location: ../View/superAdmin.php?msg=error");
+        exit();
+    } else {
+        header("Location: ../View/facultyDash.php?msg=error");
+        exit();
+    }
 }
 
 

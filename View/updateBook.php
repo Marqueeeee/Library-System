@@ -28,7 +28,20 @@
 
     <div class="container">
         <form action="../Controller/updateBook.php" method="POST">
-            <button class="btn"><a href="../View/superAdmin.php"><i class="bi bi-x-lg"></i></a></button>
+            <button class="btn" type="button" aria-label="Close">
+                <?php
+                session_start();
+
+                if ($_SESSION['accountType'] == "Admin") {
+                    echo '<a href="../View/superAdmin.php" aria-label="Return to super admin page">
+                            <i class="bi bi-x-lg"></i>
+                        </a>';
+                } else {
+                    echo '<a href="../View/facultyDash.php" aria-label="Return to staff page">
+                            <i class="bi bi-x-lg"></i>
+                        </a>';
+                } ?>
+            </button>
 
             <div class="header">
                 <img src="../View/SPIST_logo.jpg" alt="SPIST_logo">
