@@ -6,8 +6,14 @@ $conn = $connDB->getConn();
 
 function redirectWithMessage($message)
 {
-    header("Location: ../View/superAdmin.php?msg=" . urlencode($message));
-    exit();
+    if ($_SESSION['accountType'] == "Admin") {
+        header("Location: ../View/superAdmin.php?msg=" . urlencode($message));
+        exit();
+    } else {
+        header("Location: ../View/facultyDash.php?msg=" . urlencode($message));
+        exit();
+    }
+
 }
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {

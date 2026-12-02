@@ -14,7 +14,7 @@
 </head>
 
 <body>
-    
+
     <div class="login-register-texts">
         <span>WELCOME TO</span>
         <h1>SPIST - LIBRARY SYSTEM </h1>
@@ -23,16 +23,27 @@
     <div class="container">
         <form action="../Controller/insertMember.php" method="POST">
             <button class="btn" type="button" aria-label="Close">
-                <a href="../View/superAdmin.php" aria-label="Return to super admin page">
-                    <i class="bi bi-x-lg"></i>
-                </a>
+
+                <?php 
+                session_start();
+
+                if ($_SESSION['accountType'] == "Admin") {
+                    echo '<a href="../View/superAdmin.php" aria-label="Return to super admin page">
+                            <i class="bi bi-x-lg"></i>
+                        </a>';
+                } else {
+                    echo '<a href="../View/facultyDash.php" aria-label="Return to staff page">
+                            <i class="bi bi-x-lg"></i>
+                        </a>';
+                } ?>
+
             </button>
 
-        <div class="header">
-            <img src="../View/SPIST_logo.jpg" alt="SPIST_logo">
-            <h6>SOUTHERN PHILIPPINES INSTITUTE OF SCIENCE <br>AND TECHNOLOGY - ANABU CAMPUS</h6>
-            
-        </div>
+            <div class="header">
+                <img src="../View/SPIST_logo.jpg" alt="SPIST_logo">
+                <h6>SOUTHERN PHILIPPINES INSTITUTE OF SCIENCE <br>AND TECHNOLOGY - ANABU CAMPUS</h6>
+
+            </div>
 
             <div class="card">
                 <div class="card-body">
